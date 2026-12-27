@@ -1,1 +1,221 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dakshiv Finserv | Loan Eligibility</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#18243a}
+header{background:#101d35;color:white;padding:22px 18px}
+.brand{color:#e4bd70;font-size:12px;letter-spacing:3px}
+header h1{margin:9px 0 4px;font-size:25px}
+header p{margin:0;color:#c5ccda;font-size:13px}
+.container{max-width:850px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 15px #17233b0b}
+h2{font-size:17px;margin:0 0 16px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{border:1px solid #dce1eb;border-radius:10px;padding:17px;text-align:center;cursor:pointer;font-weight:bold}
+.product.active{border:2px solid #bd9144;background:#fff9ec;color:#8b6427}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid #d9dfeb;border-radius:8px;font-size:15px;background:white}
+.field{margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+button{border:0;border-radius:9px;padding:15px;background:#bd9144;color:#101d35;font-size:15px;font-weight:bold;width:100%;cursor:pointer}
+button:active{opacity:.8}
+.hidden{display:none}
+.result{background:#101d35;color:white;padding:22px;border-radius:13px}
+.result h2{color:#e4bd70}
+.amount{font-size:30px;color:#e4bd70;font-weight:bold;margin:10px 0}
+.stat{padding:13px;background:#24334d;border-radius:8px;margin-top:10px}
+.note{font-size:12px;color:#758096;line-height:1.6}
+.result .note{color:#cbd2df}
+footer{text-align:center;padding:25px;color:#788398;font-size:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.container{margin-top:14px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="brand">GROW WITH US.</div>
+<h1>DAKSHIV FINSERV</h1>
+<p>Smart Loan Eligibility & Financial Assistance</p>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h2>01. Select Loan Product</h2>
+<div class="products">
+<div class="product active" id="home" onclick="choose('Home Loan')">
+🏠<br><br>HOME LOAN
+</div>
+<div class="product" id="lap" onclick="choose('LAP')">
+🏢<br><br>LOAN AGAINST PROPERTY
+</div>
+</div>
+<input type="hidden" id="product" value="Home Loan">
+</div>
+
+<div class="card">
+<h2>02. Customer Details</h2>
+<div class="grid">
+<div class="field">
+<label>Customer Full Name *</label>
+<input id="name" placeholder="Enter customer name">
+</div>
+<div class="field">
+<label>Mobile Number *</label>
+<input id="mobile" type="tel" maxlength="10" placeholder="10 digit mobile">
+</div>
+<div class="field">
+<label>City *</label>
+<input id="city" placeholder="e.g. Surat">
+</div>
+<div class="field">
+<label>Employment Type *</label>
+<select id="employment">
+<option value="Salaried">Salaried</option>
+<option value="Self Employed">Self Employed</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>03. Financial Details</h2>
+<div class="grid">
+<div class="field">
+<label>Monthly Net Income (₹) *</label>
+<input id="income" type="number" min="1" placeholder="50000">
+</div>
+<div class="field">
+<label>Existing Monthly EMI (₹)</label>
+<input id="emi" type="number" min="0" value="0">
+</div>
+<div class="field">
+<label>Required Loan Amount (₹) *</label>
+<input id="required" type="number" min="1" placeholder="2500000">
+</div>
+<div class="field">
+<label>Property Market Value (₹) *</label>
+<input id="property" type="number" min="1" placeholder="4000000">
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>04. Estimate Settings</h2>
+<div class="grid">
+<div class="field">
+<label>Indicative Interest Rate (% p.a.)</label>
+<input id="rate" type="number" value="9" min="1" max="30" step="0.1">
+</div>
+<div class="field">
+<label>Tenure (Years)</label>
+<select id="tenure">
+<option value="10">10 Years</option>
+<option value="15">15 Years</option>
+<option value="20" selected>20 Years</option>
+<option value="25">25 Years</option>
+<option value="30">30 Years</option>
+</select>
+</div>
+</div>
+<p class="note">These are editable illustration assumptions, not bank-specific policy parameters.</p>
+<button onclick="calculate()">CHECK ELIGIBILITY</button>
+</div>
+
+<div id="output" class="hidden card">
+<div class="result">
+<h2>ELIGIBILITY ESTIMATE</h2>
+<div class="note" id="customer"></div>
+<div class="amount" id="eligible">₹0</div>
+<div class="note">Estimated affordable loan amount</div>
+<div class="stat">Estimated EMI: <strong id="monthly"></strong></div>
+<div class="stat">Required Loan: <strong id="requested"></strong></div>
+<div class="stat">Property Value: <strong id="propertyResult"></strong></div>
+<div class="stat">Income-based capacity: <strong id="incomeCapacity"></strong></div>
+<div class="stat">Property-based capacity: <strong id="propertyCapacity"></strong></div>
+<div class="stat">Result: <strong id="status"></strong></div>
+</div>
+<p class="note">This is only a preliminary mathematical estimate using assumed FOIR and LTV limits. Actual eligibility depends on lender policy, credit profile, property valuation, legal/technical checks, income assessment and other conditions. No loan approval is guaranteed.</p>
+<button onclick="window.print()">PRINT / SAVE RESULT</button>
+</div>
+
+</main>
+
+<footer>
+DAKSHIV FINSERV<br>
+GROW WITH US.<br><br>
+Loan assistance | Home Loan | LAP
+</footer>
+
+<script>
+function choose(p){
+document.getElementById('product').value=p;
+document.getElementById('home').classList.toggle('active',p==='Home Loan');
+document.getElementById('lap').classList.toggle('active',p==='LAP');
+}
+
+function money(n){
+return new Intl.NumberFormat('en-IN',{
+style:'currency',currency:'INR',
+maximumFractionDigits:0
+}).format(n);
+}
+
+function calculate(){
+const name=document.getElementById('name').value.trim();
+const mobile=document.getElementById('mobile').value.trim();
+const city=document.getElementById('city').value.trim();
+const income=Number(document.getElementById('income').value);
+const emi=Number(document.getElementById('emi').value);
+const required=Number(document.getElementById('required').value);
+const property=Number(document.getElementById('property').value);
+const rate=Number(document.getElementById('rate').value);
+const years=Number(document.getElementById('tenure').value);
+const product=document.getElementById('product').value;
+
+if(!name||!/^[6-9]\d{9}$/.test(mobile)||!city||
+income<=0||emi<0||required<=0||property<=0||
+rate<=0||rate>30){
+alert('Please enter all details correctly.');
+return;
+}
+
+const monthlyRate=rate/1200;
+const months=years*12;
+const factor=(monthlyRate*Math.pow(1+monthlyRate,months))/
+(Math.pow(1+monthlyRate,months)-1);
+
+// Illustrative assumptions only, not lender policies.
+const foir=0.50;
+const ltv=product==='Home Loan'?0.80:0.60;
+
+const availableEmi=Math.max(0,income*foir-emi);
+const incomeCapacity=availableEmi/factor;
+const propertyCapacity=property*ltv;
+const eligible=Math.max(0,Math.min(incomeCapacity,propertyCapacity));
+const estimatedEmi=eligible*factor;
+
+document.getElementById('customer').innerText=
+name+' | '+mobile+' | '+city+' | '+product;
+
+document.getElementById('eligible').innerText=money(eligible);
+document.getElementById('monthly').innerText=money(estimatedEmi);
+document.getElementById('requested').innerText=money(required);
+document.getElementById('propertyResult').innerText=money(property);
+document.getElementById('incomeCapacity').innerText=money(incomeCapacity);
+document.getElementById('propertyCapacity').innerText=money(propertyCapacity);
+
+document.getElementById('status').innerText=
+eligible>=required?'Within estimated capacity':'Required amount exceeds estimated capacity';
+
+document.getElementById('output').classList.remove('hidden');
+document.getElementById('output').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
