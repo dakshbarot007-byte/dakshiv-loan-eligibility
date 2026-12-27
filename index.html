@@ -3,400 +3,680 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dakshiv Finserv | Loan Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b32">
+<title>Dakshiv Finserv | Smart Loan Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root{
+ --navy:#101b32;--navy2:#192b49;--gold:#c99b50;
+ --goldlight:#f5e7c9;--bg:#f3f5f9;--white:#fff;
+ --text:#202b40;--muted:#788398;--line:#e5e9f0;
+ --green:#18865b;--red:#bd4545;--blue:#3268ad;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f9;color:#18243a;font-family:Arial,sans-serif}
-header{background:#101d35;color:white;padding:20px}
-header h2{margin:8px 0}
-.gold{color:#e4bd70;letter-spacing:3px;font-size:12px}
-.wrap{max-width:950px;margin:22px auto;padding:0 13px}
-.card{background:white;border-radius:13px;padding:19px;margin-bottom:16px;box-shadow:0 3px 14px #00000008}
-h3{margin:0 0 16px}
-input,select{width:100%;padding:13px;border:1px solid #dce1eb;border-radius:8px;font-size:15px;background:white}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-.field{margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{padding:13px;border:0;border-radius:8px;background:#bd9144;color:#101d35;font-weight:bold;font-size:14px;cursor:pointer}
-button.secondary{background:#e9edf4;color:#18243a}
-button:disabled{opacity:.5}
-.full{width:100%}
-.tabs{display:flex;gap:8px;margin-bottom:15px}
-.tabs button{flex:1}
-.active{background:#101d35!important;color:white!important}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .hidden{display:none!important}
-.msg{padding:12px;background:#edf5ff;border-radius:8px;margin:12px 0;font-size:13px;white-space:pre-wrap}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:11px 7px;border-bottom:1px solid #e7eaf0;text-align:left}
-th{background:#f5f6f9}
+header{background:linear-gradient(120deg,#101b32,#203656);color:white;padding:21px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:47px;height:47px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:19px}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:1px}
+.tagline{font-size:10px;color:#e3c58c;letter-spacing:3px;margin-top:5px}
+.header-right{font-size:11px;color:#d5dce8;text-align:right}
+.container{max-width:1150px;margin:25px auto;padding:0 16px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;margin-bottom:17px;box-shadow:0 4px 16px #182a4307}
+h2{font-size:19px;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 16px}
+.muted{font-size:12px;color:var(--muted);line-height:1.6}
+.goldtext{color:var(--gold)}
+.hero{background:linear-gradient(115deg,#14243e,#263e61);color:white;border-radius:17px;padding:25px;margin-bottom:18px}
+.hero h2{font-size:23px;margin:0 0 9px}
+.hero p{color:#d1d9e5;font-size:13px;line-height:1.6;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat strong{display:block;font-size:22px;margin-top:7px}
+.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.tab{border:1px solid var(--line);background:white;color:var(--text);border-radius:9px;padding:12px 16px;font-size:13px;font-weight:700}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:12px 13px;border:1px solid #dce2eb;border-radius:9px;background:#fff;color:var(--text);outline:none;min-height:44px}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c99b5018}
+.section-title{display:flex;align-items:center;gap:10px;margin:23px 0 15px}
+.section-number{background:var(--goldlight);color:#805d25;width:29px;height:29px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.section-title h3{margin:0}
+.btn{border:0;border-radius:9px;padding:13px 17px;font-weight:700;font-size:13px}
+.primary{background:var(--gold);color:#17243b}
+.dark{background:var(--navy);color:white}
+.light{background:#edf0f5;color:var(--text)}
+.danger{background:#fbecec;color:#a93636}
+.full{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.notice{padding:13px 15px;border-radius:9px;font-size:12px;line-height:1.6;margin:12px 0;background:#f1f5fb;color:#465772}
+.notice.warning{background:#fff7e9;color:#8a6225}
+.notice.success{background:#eaf7f0;color:#176a49}
+.notice.error{background:#fff0f0;color:#a33131}
+.result{background:linear-gradient(130deg,#14243e,#263e61);color:white;border-radius:13px;padding:21px;margin-top:17px}
+.result-amount{font-size:29px;color:#f0cc83;font-weight:800;margin:9px 0}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.result-item{background:#ffffff12;padding:12px;border-radius:8px;font-size:12px}
+.result-item strong{display:block;margin-top:5px;font-size:14px}
+.bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.bank{border:1px solid var(--line);border-radius:11px;padding:14px;background:white}
+.bank strong{font-size:13px}
+.pending{font-size:10px;color:#95651d;background:#fff3db;border-radius:20px;padding:5px 8px;display:inline-block;margin-top:10px}
 .scroll{overflow-x:auto}
-.amount{font-size:27px;color:#bd9144;font-weight:bold}
-small{color:#718096;line-height:1.6}
-footer{text-align:center;padding:25px;color:#788398;font-size:12px}
-@media(max-width:550px){.grid{grid-template-columns:1fr}.wrap{margin:12px auto}.card{padding:15px}}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:12px}
+th{background:#f6f7fa;color:#59677c}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.msg{font-size:12px;line-height:1.5;margin-top:12px;white-space:pre-wrap}
+.login-wrap{max-width:430px;margin:50px auto}
+footer{text-align:center;padding:28px 15px;color:var(--muted);font-size:11px}
+@media(max-width:650px){
+ header{padding:16px}
+ .header-right{display:none}
+ .container{margin:15px auto;padding:0 11px}
+ .card{padding:16px}
+ .grid,.bank-grid{grid-template-columns:1fr}
+ .stats{gap:7px}
+ .stat{padding:11px}
+ .stat strong{font-size:17px}
+ .hero{padding:20px}
+ .hero h2{font-size:20px}
+ .result-grid{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="gold">GROW WITH US.</div>
-<h2>DAKSHIV FINSERV</h2>
-<div>Loan Eligibility & Customer Management Portal</div>
+ <div class="brand">
+  <div class="logo">DF</div>
+  <div>
+   <div class="brand-name">DAKSHIV FINSERV</div>
+   <div class="tagline">GROW WITH US.</div>
+  </div>
+ </div>
+ <div class="header-right">SMART LOAN ELIGIBILITY<br>HOME LOAN • LAP</div>
 </header>
 
-<div class="wrap">
-
 <!-- LOGIN -->
-<section id="loginBox" class="card">
-<h3>Staff Login</h3>
-<div class="field">
-<label>Email</label>
-<input id="email" type="email" placeholder="Registered staff email">
-</div>
-<div class="field">
-<label>Password</label>
-<input id="password" type="password" placeholder="Your password">
-</div>
-<button class="full" id="loginBtn" onclick="login()">LOGIN</button>
-<div id="loginMsg" class="msg hidden"></div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="hidden">
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-<div>
-<strong>Welcome to Dakshiv Finserv</strong><br>
-<small id="userEmail"></small>
-</div>
-<button class="secondary" onclick="logout()">LOGOUT</button>
-</div>
+<div id="loginScreen" class="container">
+ <div class="login-wrap">
+  <div class="card">
+   <div class="goldtext" style="font-size:11px;letter-spacing:2px;font-weight:bold">STAFF ACCESS</div>
+   <h2 style="margin-top:12px">Welcome Back</h2>
+   <p class="muted">Login to Dakshiv Finserv Loan Management Portal.</p>
+   <div class="field">
+    <label>EMAIL ADDRESS</label>
+    <input id="loginEmail" type="email" placeholder="Enter registered email">
+   </div>
+   <div class="field">
+    <label>PASSWORD</label>
+    <input id="loginPassword" type="password" placeholder="Enter password">
+   </div>
+   <button id="loginButton" class="btn primary full" onclick="login()">LOGIN TO PORTAL</button>
+   <div id="loginMessage" class="msg"></div>
+  </div>
+  <p class="muted" style="text-align:center">Secure Staff Login | Dakshiv Finserv</p>
+ </div>
 </div>
 
-<div class="tabs">
-<button id="newTab" class="active" onclick="showTab('new')">+ New Lead</button>
-<button id="listTab" class="secondary" onclick="showTab('list')">Saved Leads</button>
-</div>
+<!-- MAIN PORTAL -->
+<main id="appScreen" class="container hidden">
 
-<!-- NEW LEAD -->
-<div id="newPanel" class="card">
-<h3>Customer Details</h3>
-<div class="grid">
-<div class="field">
-<label>Customer Name *</label>
-<input id="name" placeholder="Full name">
-</div>
-<div class="field">
-<label>Mobile Number *</label>
-<input id="mobile" maxlength="10" inputmode="numeric" placeholder="10 digit mobile">
-</div>
-<div class="field">
-<label>City *</label>
-<input id="city" placeholder="Surat">
-</div>
-<div class="field">
-<label>Loan Product *</label>
-<select id="product">
-<option>Home Loan</option>
-<option>LAP</option>
-</select>
-</div>
-<div class="field">
-<label>Employment Type *</label>
-<select id="employment">
-<option>Salaried</option>
-<option>Self Employed</option>
-</select>
-</div>
-<div class="field">
-<label>Monthly Net Income (₹) *</label>
-<input id="income" type="number" min="1" placeholder="50000">
-</div>
-<div class="field">
-<label>Existing Monthly EMI (₹)</label>
-<input id="emi" type="number" min="0" value="0">
-</div>
-<div class="field">
-<label>Required Loan Amount (₹) *</label>
-<input id="required" type="number" min="1" placeholder="2500000">
-</div>
-<div class="field">
-<label>Property Market Value (₹) *</label>
-<input id="property" type="number" min="1" placeholder="4000000">
-</div>
-<div class="field">
-<label>Indicative Interest Rate (%)</label>
-<input id="rate" type="number" min="1" max="30" step="0.1" value="9">
-</div>
-<div class="field">
-<label>Tenure</label>
-<select id="tenure">
-<option value="10">10 Years</option>
-<option value="15">15 Years</option>
-<option value="20" selected>20 Years</option>
-<option value="25">25 Years</option>
-<option value="30">30 Years</option>
-</select>
-</div>
-</div>
-<button class="full" id="saveBtn" onclick="saveLead()">CALCULATE & SAVE CUSTOMER</button>
-<div id="saveMsg" class="msg hidden"></div>
-<div id="result" class="hidden msg">
-<strong>ESTIMATED ELIGIBILITY</strong>
-<div class="amount" id="eligible"></div>
-<div id="resultDetails"></div>
-</div>
-<small>This is an indicative estimate only, not a bank sanction or approval. The initial calculation uses illustrative assumptions, not lender-specific policies.</small>
-</div>
+ <div class="hero">
+  <div class="goldtext" style="font-size:11px;letter-spacing:2px">LOAN ELIGIBILITY PLATFORM</div>
+  <h2>Smart Loan Assessment</h2>
+  <p>Manage customer enquiries, calculate preliminary loan eligibility and identify potential lender matches.</p>
+ </div>
 
-<!-- SAVED LEADS -->
-<div id="listPanel" class="card hidden">
-<h3>Saved Customer Leads</h3>
-<div class="field">
-<input id="search" placeholder="Search customer name or mobile" oninput="filterLeads()">
-</div>
-<button class="secondary full" onclick="loadLeads()">REFRESH RECORDS</button>
-<div id="leadMsg" class="msg hidden"></div>
-<div class="scroll">
-<table>
-<thead>
-<tr>
-<th>Name / Mobile</th>
-<th>Product</th>
-<th>Required Loan</th>
-<th>Estimate</th>
-<th>Date</th>
-</tr>
-</thead>
-<tbody id="leadRows"></tbody>
-</table>
-</div>
-</div>
-</section>
-</div>
+ <div class="stats">
+  <div class="stat"><span>TOTAL CUSTOMERS</span><strong id="totalCount">0</strong></div>
+  <div class="stat"><span>HOME LOAN CASES</span><strong id="homeCount">0</strong></div>
+  <div class="stat"><span>LAP CASES</span><strong id="lapCount">0</strong></div>
+ </div>
 
-<footer>DAKSHIV FINSERV | GROW WITH US.</footer>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <div>
+    <h3 style="margin-bottom:5px">Dashboard</h3>
+    <div class="muted" id="staffEmail"></div>
+   </div>
+   <button class="btn light" onclick="logout()">LOGOUT</button>
+  </div>
+ </div>
+
+ <nav class="tabs">
+  <button class="tab active" id="tabNew" onclick="switchTab('new')">+ New Customer</button>
+  <button class="tab" id="tabLeads" onclick="switchTab('leads')">Customer Records</button>
+  <button class="tab" id="tabBanks" onclick="switchTab('banks')">Bank Matching</button>
+ </nav>
+
+ <!-- NEW CUSTOMER -->
+ <section id="newSection">
+
+  <div class="card">
+   <h2>New Loan Enquiry</h2>
+   <p class="muted">Enter customer details to calculate a preliminary estimate.</p>
+
+   <div class="section-title">
+    <div class="section-number">01</div>
+    <h3>Loan Requirement</h3>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>LOAN PRODUCT *</label>
+     <select id="product">
+      <option value="Home Loan">Home Loan</option>
+      <option value="LAP">Loan Against Property (LAP)</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>EMPLOYMENT TYPE *</label>
+     <select id="employment" onchange="employmentChanged()">
+      <option value="Salaried">Salaried</option>
+      <option value="Self Employed">Self Employed</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="section-title">
+    <div class="section-number">02</div>
+    <h3>Customer Information</h3>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>CUSTOMER FULL NAME *</label>
+     <input id="customerName" placeholder="Enter full name">
+    </div>
+    <div class="field">
+     <label>MOBILE NUMBER *</label>
+     <input id="mobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10 digit mobile number">
+    </div>
+    <div class="field">
+     <label>DATE OF BIRTH *</label>
+     <input id="dob" type="date">
+    </div>
+    <div class="field">
+     <label>CITY *</label>
+     <input id="city" placeholder="e.g. Surat">
+    </div>
+    <div class="field">
+     <label>CIBIL SCORE <span class="muted">(OPTIONAL)</span></label>
+     <input id="cibil" type="number" min="300" max="900" placeholder="e.g. 750">
+    </div>
+   </div>
+
+   <div class="section-title">
+    <div class="section-number">03</div>
+    <h3>Income & Employment Details</h3>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>MONTHLY NET INCOME (₹) *</label>
+     <input id="income" type="number" min="1" placeholder="50000">
+    </div>
+    <div class="field">
+     <label>EXISTING MONTHLY EMI (₹)</label>
+     <input id="emi" type="number" min="0" value="0">
+    </div>
+    <div class="field" id="workExperienceField">
+     <label>WORK EXPERIENCE (MONTHS)</label>
+     <input id="workExperience" type="number" min="0" placeholder="e.g. 36">
+    </div>
+    <div class="field hidden" id="businessVintageField">
+     <label>BUSINESS VINTAGE (MONTHS)</label>
+     <input id="businessVintage" type="number" min="0" placeholder="e.g. 48">
+    </div>
+   </div>
+
+   <div class="section-title">
+    <div class="section-number">04</div>
+    <h3>Property Details</h3>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>PROPERTY TYPE *</label>
+     <select id="propertyType">
+      <option value="">Select Property Type</option>
+      <option>Residential Flat</option>
+      <option>Residential House</option>
+      <option>Commercial Property</option>
+      <option>Industrial Property</option>
+      <option>Open Plot</option>
+      <option>Under Construction Property</option>
+      <option>Other</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>PROPERTY LOCATION *</label>
+     <input id="propertyLocation" placeholder="Area / City">
+    </div>
+    <div class="field">
+     <label>PROPERTY MARKET VALUE (₹) *</label>
+     <input id="propertyValue" type="number" min="1" placeholder="4000000">
+    </div>
+    <div class="field">
+     <label>REQUIRED LOAN AMOUNT (₹) *</label>
+     <input id="requiredLoan" type="number" min="1" placeholder="2500000">
+    </div>
+   </div>
+
+   <div class="section-title">
+    <div class="section-number">05</div>
+    <h3>Estimate Settings</h3>
+   </div>
+
+   <div class="grid">
+    <div class="field">
+     <label>INDICATIVE INTEREST RATE (% P.A.)</label>
+     <input id="interestRate" type="number" min="1" max="30" step="0.1" value="9">
+    </div>
+    <div class="field">
+     <label>LOAN TENURE</label>
+     <select id="tenure">
+      <option value="10">10 Years</option>
+      <option value="15">15 Years</option>
+      <option value="20" selected>20 Years</option>
+      <option value="25">25 Years</option>
+      <option value="30">30 Years</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="notice warning">
+    CIBIL is optional for preliminary assessment. Missing CIBIL or employment information may limit lender matching. The calculator uses illustrative assumptions until actual bank policies are configured.
+   </div>
+
+   <div class="actions">
+    <button id="saveButton" class="btn primary" style="flex:1" onclick="saveCustomer()">CALCULATE & SAVE CUSTOMER</button>
+    <button class="btn light" onclick="resetForm()">RESET</button>
+   </div>
+
+   <div id="saveMessage" class="msg"></div>
+
+   <div id="resultBox" class="result hidden">
+    <div class="goldtext" style="font-size:11px;letter-spacing:2px">PRELIMINARY ELIGIBILITY ESTIMATE</div>
+    <div class="result-amount" id="eligibleAmount">₹0</div>
+    <div class="muted" style="color:#d0d9e6">Estimated affordable loan amount</div>
+    <div class="result-grid">
+     <div class="result-item">Estimated EMI<strong id="estimatedEmi">₹0</strong></div>
+     <div class="result-item">Requested Amount<strong id="requestedAmount">₹0</strong></div>
+     <div class="result-item">Income Capacity<strong id="incomeCapacity">₹0</strong></div>
+     <div class="result-item">Property Capacity<strong id="propertyCapacity">₹0</strong></div>
+    </div>
+    <div id="estimateStatus" style="margin-top:14px;font-size:13px"></div>
+    <div class="notice warning" style="margin-top:15px">
+     This is a mathematical estimate only. It is not a lender eligibility confirmation, loan sanction or approval.
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- CUSTOMER RECORDS -->
+ <section id="leadsSection" class="hidden">
+  <div class="card">
+   <h2>Customer Records</h2>
+   <p class="muted">Your saved customer enquiries.</p>
+   <div class="field">
+    <input id="searchLeads" placeholder="Search by customer name or mobile..." oninput="filterLeads()">
+   </div>
+   <button class="btn light full" onclick="loadLeads()">REFRESH RECORDS</button>
+   <div id="recordsMessage" class="msg"></div>
+   <div class="scroll" style="margin-top:14px">
+    <table>
+     <thead>
+      <tr>
+       <th>Customer</th><th>Product</th><th>Income</th>
+       <th>Required Loan</th><th>Estimate</th><th>Date</th>
+      </tr>
+     </thead>
+     <tbody id="leadRows">
+      <tr><td colspan="6" class="empty">No records loaded.</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <!-- BANK MATCHING -->
+ <section id="banksSection" class="hidden">
+  <div class="card">
+   <h2>Bank Matching Centre</h2>
+   <p class="muted">Lender policy configuration and eligibility comparison.</p>
+   <div class="notice warning">
+    Bank policies have not yet been configured. Therefore, no lender can currently be marked as Eligible. Policy Pending means the lender's criteria have not yet been entered and verified.
+   </div>
+   <h3 style="margin-top:22px">Supported Lenders</h3>
+   <div class="bank-grid" id="bankGrid"></div>
+   <div class="notice">
+    Next development stage: an admin-controlled policy database will store lender-specific income, age, FOIR, LTV, CIBIL, property, employment and location rules. Only verified matches will be shown as Eligible.
+   </div>
+  </div>
+ </section>
+
+</main>
+
+<footer>
+ <strong>DAKSHIV FINSERV</strong><br>
+ GROW WITH US.<br><br>
+ Home Loan | Loan Against Property | Financial Assistance
+</footer>
 
 <script>
-// Supabase project connection
-const SUPABASE_URL = "https://lkofdtlkxnqxykebtxao.supabase.co";
-const SUPABASE_KEY = "sb_publishable_OsnL3dYNt0roIuG5xPCumw_bykqxXEu";
+/* SUPABASE CONNECTION */
+const SUPABASE_URL="https://lkofdtlkxnqxykebtxao.supabase.co";
+const SUPABASE_KEY="sb_publishable_OsnL3dYNt0roIuG5xPCumw_bykqxXEu";
 
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentLeads=[];
 
-let allLeads = [];
+const banks=[
+ "Bank of Baroda","HDFC Bank","ICICI Bank","Axis Bank",
+ "Tata Capital","Bajaj Finance","Aditya Birla Finance","IDFC FIRST Bank"
+];
 
-function message(id,text){
-const el=document.getElementById(id);
-el.textContent=text;
-el.classList.remove('hidden');
+function money(value){
+ return new Intl.NumberFormat("en-IN",{
+  style:"currency",currency:"INR",maximumFractionDigits:0
+ }).format(Number(value)||0);
 }
 
-function money(n){
-return new Intl.NumberFormat('en-IN',{
-style:'currency',currency:'INR',
-maximumFractionDigits:0
-}).format(Number(n)||0);
+function msg(id,text,type){
+ const el=document.getElementById(id);
+ el.textContent=text;
+ el.className="msg"+(type?" notice "+type:"");
 }
 
-function showDashboard(user){
-document.getElementById('loginBox').classList.add('hidden');
-document.getElementById('dashboard').classList.remove('hidden');
-document.getElementById('userEmail').textContent=user.email||'Staff';
+function showApp(user){
+ document.getElementById("loginScreen").classList.add("hidden");
+ document.getElementById("appScreen").classList.remove("hidden");
+ document.getElementById("staffEmail").textContent=user.email||"Staff Account";
+ loadLeads();
 }
 
 async function login(){
-const email=document.getElementById('email').value.trim();
-const password=document.getElementById('password').value;
-if(!email||!password){
-message('loginMsg','Enter your email and password.');
-return;
-}
-const btn=document.getElementById('loginBtn');
-btn.disabled=true;
-btn.textContent='PLEASE WAIT...';
-
-const {data,error}=await db.auth.signInWithPassword({
-email,password
-});
-
-btn.disabled=false;
-btn.textContent='LOGIN';
-
-if(error){
-message('loginMsg','Login failed: '+error.message);
-return;
-}
-showDashboard(data.user);
-loadLeads();
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const button=document.getElementById("loginButton");
+ if(!email||!password){msg("loginMessage","Enter your email and password.","error");return;}
+ button.disabled=true;
+ button.textContent="SIGNING IN...";
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ button.disabled=false;
+ button.textContent="LOGIN TO PORTAL";
+ if(error){msg("loginMessage","Login failed: "+error.message,"error");return;}
+ showApp(data.user);
 }
 
 async function logout(){
-await db.auth.signOut();
-allLeads=[];
-document.getElementById('dashboard').classList.add('hidden');
-document.getElementById('loginBox').classList.remove('hidden');
-document.getElementById('password').value='';
+ await db.auth.signOut();
+ document.getElementById("appScreen").classList.add("hidden");
+ document.getElementById("loginScreen").classList.remove("hidden");
+ document.getElementById("loginPassword").value="";
+ msg("loginMessage","You have logged out.","success");
 }
 
-function showTab(tab){
-const isNew=tab==='new';
-document.getElementById('newPanel').classList.toggle('hidden',!isNew);
-document.getElementById('listPanel').classList.toggle('hidden',isNew);
-document.getElementById('newTab').classList.toggle('active',isNew);
-document.getElementById('listTab').classList.toggle('active',!isNew);
-document.getElementById('newTab').classList.toggle('secondary',!isNew);
-document.getElementById('listTab').classList.toggle('secondary',isNew);
-if(!isNew)loadLeads();
+function switchTab(tab){
+ const names=["new","leads","banks"];
+ names.forEach(name=>{
+  document.getElementById(name+"Section").classList.toggle("hidden",name!==tab);
+  document.getElementById("tab"+name.charAt(0).toUpperCase()+name.slice(1)).classList.toggle("active",name===tab);
+ });
+ if(tab==="leads")loadLeads();
 }
 
-function calculate(){
-const income=Number(document.getElementById('income').value);
-const emi=Number(document.getElementById('emi').value||0);
-const required=Number(document.getElementById('required').value);
-const property=Number(document.getElementById('property').value);
-const rate=Number(document.getElementById('rate').value);
-const years=Number(document.getElementById('tenure').value);
-const product=document.getElementById('product').value;
-
-if(income<=0||emi<0||required<=0||property<=0||
-rate<=0||rate>30){
-throw new Error('Please enter valid financial details.');
+function employmentChanged(){
+ const self=document.getElementById("employment").value==="Self Employed";
+ document.getElementById("businessVintageField").classList.toggle("hidden",!self);
+ document.getElementById("workExperienceField").classList.toggle("hidden",self);
 }
 
-const r=rate/1200;
-const months=years*12;
-const factor=r*Math.pow(1+r,months)/
-(Math.pow(1+r,months)-1);
-
-// Illustrative assumptions only
-const foir=0.50;
-const ltv=product==='Home Loan'?0.80:0.60;
-const incomeCapacity=Math.max(0,(income*foir-emi)/factor);
-const propertyCapacity=property*ltv;
-const eligible=Math.max(0,Math.min(incomeCapacity,propertyCapacity));
-const estimatedEmi=eligible*factor;
-
-return {eligible,estimatedEmi,incomeCapacity,propertyCapacity,required};
+function renderBanks(){
+ const grid=document.getElementById("bankGrid");
+ grid.replaceChildren();
+ banks.forEach(name=>{
+  const div=document.createElement("div");
+  div.className="bank";
+  const strong=document.createElement("strong");
+  strong.textContent=name;
+  const br=document.createElement("br");
+  const status=document.createElement("span");
+  status.className="pending";
+  status.textContent="POLICY PENDING";
+  div.append(strong,br,status);
+  grid.appendChild(div);
+ });
 }
 
-async function saveLead(){
-const name=document.getElementById('name').value.trim();
-const mobile=document.getElementById('mobile').value.trim();
-const city=document.getElementById('city').value.trim();
-const income=Number(document.getElementById('income').value);
-const emi=Number(document.getElementById('emi').value||0);
-const required=Number(document.getElementById('required').value);
-const property=Number(document.getElementById('property').value);
-const rate=Number(document.getElementById('rate').value);
-const tenure=Number(document.getElementById('tenure').value);
+function calculateEstimate(){
+ const income=Number(document.getElementById("income").value);
+ const emi=Number(document.getElementById("emi").value||0);
+ const required=Number(document.getElementById("requiredLoan").value);
+ const property=Number(document.getElementById("propertyValue").value);
+ const rate=Number(document.getElementById("interestRate").value);
+ const years=Number(document.getElementById("tenure").value);
+ const product=document.getElementById("product").value;
 
-if(!name||!/^[6-9]\d{9}$/.test(mobile)||!city||
-income<=0||emi<0||required<=0||property<=0){
-message('saveMsg','Please fill all required fields correctly.');
-return;
+ if(income<=0||emi<0||required<=0||property<=0||rate<=0||rate>30){
+  throw new Error("Please enter valid income, EMI, property and loan details.");
+ }
+
+ const monthlyRate=rate/1200;
+ const months=years*12;
+ const factor=monthlyRate*Math.pow(1+monthlyRate,months)/
+ (Math.pow(1+monthlyRate,months)-1);
+
+ // Illustrative assumptions only. Not lender policy.
+ const assumedFOIR=0.50;
+ const assumedLTV=product==="Home Loan"?0.80:0.60;
+ const incomeCapacity=Math.max(0,(income*assumedFOIR-emi)/factor);
+ const propertyCapacity=property*assumedLTV;
+ const eligible=Math.max(0,Math.min(incomeCapacity,propertyCapacity));
+ const estimatedEmi=eligible*factor;
+
+ return {eligible,estimatedEmi,incomeCapacity,propertyCapacity,required};
 }
 
-const btn=document.getElementById('saveBtn');
-btn.disabled=true;
-btn.textContent='SAVING...';
-
-try{
-const result=calculate();
-const record={
-customer_name:name,
-mobile,
-city,
-loan_product:document.getElementById('product').value,
-employment_type:document.getElementById('employment').value,
-monthly_income:income,
-existing_emi:emi,
-required_loan:required,
-property_value:property,
-interest_rate:rate,
-tenure_years:tenure,
-estimated_eligibility:Math.round(result.eligible),
-estimated_emi:Math.round(result.estimatedEmi)
-};
-
-const {data,error}=await db.from('loan_applications')
-.insert(record).select();
-
-if(error)throw error;
-
-document.getElementById('eligible').textContent=money(result.eligible);
-document.getElementById('resultDetails').textContent=
-'Estimated EMI: '+money(result.estimatedEmi)+
-' | Income capacity: '+money(result.incomeCapacity)+
-' | Property capacity: '+money(result.propertyCapacity)+
-' | Requested: '+money(result.required);
-
-document.getElementById('result').classList.remove('hidden');
-message('saveMsg','Customer successfully saved!');
-
-}catch(e){
-message('saveMsg','Could not save: '+(e.message||'Unknown error'));
-}finally{
-btn.disabled=false;
-btn.textContent='CALCULATE & SAVE CUSTOMER';
+function showEstimate(result){
+ document.getElementById("eligibleAmount").textContent=money(result.eligible);
+ document.getElementById("estimatedEmi").textContent=money(result.estimatedEmi);
+ document.getElementById("requestedAmount").textContent=money(result.required);
+ document.getElementById("incomeCapacity").textContent=money(result.incomeCapacity);
+ document.getElementById("propertyCapacity").textContent=money(result.propertyCapacity);
+ document.getElementById("estimateStatus").textContent=
+ result.eligible>=result.required
+ ?"The requested amount is within this illustrative estimate."
+ :"The requested amount exceeds this illustrative estimate.";
+ document.getElementById("resultBox").classList.remove("hidden");
 }
+
+function validDOB(dob){
+ if(!dob)return false;
+ const date=new Date(dob+"T00:00:00");
+ const today=new Date();
+ if(Number.isNaN(date.getTime())||date>today)return false;
+ let age=today.getFullYear()-date.getFullYear();
+ const beforeBirthday=today.getMonth()<date.getMonth()||
+ (today.getMonth()===date.getMonth()&&today.getDate()<date.getDate());
+ if(beforeBirthday)age--;
+ return age>=18&&age<=100;
+}
+
+async function saveCustomer(){
+ const name=document.getElementById("customerName").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
+ const dob=document.getElementById("dob").value;
+ const city=document.getElementById("city").value.trim();
+ const cibilValue=document.getElementById("cibil").value.trim();
+ const income=Number(document.getElementById("income").value);
+ const emi=Number(document.getElementById("emi").value||0);
+ const required=Number(document.getElementById("requiredLoan").value);
+ const property=Number(document.getElementById("propertyValue").value);
+ const propertyType=document.getElementById("propertyType").value;
+ const location=document.getElementById("propertyLocation").value.trim();
+ const employment=document.getElementById("employment").value;
+ const work=document.getElementById("workExperience").value;
+ const vintage=document.getElementById("businessVintage").value;
+ const rate=Number(document.getElementById("interestRate").value);
+ const tenure=Number(document.getElementById("tenure").value);
+
+ if(!name||!/^[6-9]\d{9}$/.test(mobile)||!city||!validDOB(dob)||
+ income<=0||emi<0||required<=0||property<=0||!propertyType||!location){
+  msg("saveMessage","Please complete all required fields. Check mobile number, date of birth and financial details.","error");
+  return;
+ }
+ if(cibilValue&&(Number(cibilValue)<300||Number(cibilValue)>900)){
+  msg("saveMessage","CIBIL score must be between 300 and 900.","error");return;
+ }
+ if(employment==="Salaried"&&(!work||Number(work)<0)){
+  msg("saveMessage","Enter work experience in months.","error");return;
+ }
+ if(employment==="Self Employed"&&(!vintage||Number(vintage)<0)){
+  msg("saveMessage","Enter business vintage in months.","error");return;
+ }
+
+ const button=document.getElementById("saveButton");
+ button.disabled=true;
+ button.textContent="SAVING CUSTOMER...";
+
+ try{
+  const estimate=calculateEstimate();
+  const record={
+   customer_name:name,
+   mobile:mobile,
+   city:city,
+   loan_product:document.getElementById("product").value,
+   employment_type:employment,
+   monthly_income:income,
+   existing_emi:emi,
+   required_loan:required,
+   property_value:property,
+   interest_rate:rate,
+   tenure_years:tenure,
+   estimated_eligibility:Math.round(estimate.eligible),
+   estimated_emi:Math.round(estimate.estimatedEmi),
+   date_of_birth:dob,
+   cibil_score:cibilValue?Number(cibilValue):null,
+   work_experience_months:employment==="Salaried"?Number(work):null,
+   business_vintage_months:employment==="Self Employed"?Number(vintage):null,
+   property_type:propertyType,
+   property_location:location
+  };
+
+  const {error}=await db.from("loan_applications").insert(record);
+  if(error)throw error;
+
+  showEstimate(estimate);
+  msg("saveMessage","Customer successfully saved in Dakshiv Finserv database.","success");
+  await loadLeads();
+
+ }catch(error){
+  msg("saveMessage","Save failed: "+(error.message||"Unknown error"),"error");
+ }finally{
+  button.disabled=false;
+  button.textContent="CALCULATE & SAVE CUSTOMER";
+ }
 }
 
 async function loadLeads(){
-const {data,error}=await db.from('loan_applications')
-.select('id,customer_name,mobile,loan_product,required_loan,estimated_eligibility,created_at')
-.order('created_at',{ascending:false});
+ const body=document.getElementById("leadRows");
+ body.innerHTML='<tr><td colspan="6" class="empty">Loading records...</td></tr>';
 
-if(error){
-message('leadMsg','Could not load records: '+error.message);
-return;
-}
-allLeads=data||[];
-renderLeads(allLeads);
+ const {data,error}=await db.from("loan_applications")
+ .select("id,customer_name,mobile,loan_product,monthly_income,required_loan,estimated_eligibility,created_at")
+ .order("created_at",{ascending:false});
+
+ if(error){
+  body.innerHTML="";
+  msg("recordsMessage","Unable to load records: "+error.message,"error");
+  return;
+ }
+
+ currentLeads=data||[];
+ document.getElementById("totalCount").textContent=currentLeads.length;
+ document.getElementById("homeCount").textContent=currentLeads.filter(x=>x.loan_product==="Home Loan").length;
+ document.getElementById("lapCount").textContent=currentLeads.filter(x=>x.loan_product==="LAP").length;
+ renderLeads(currentLeads);
 }
 
 function renderLeads(rows){
-const body=document.getElementById('leadRows');
-body.replaceChildren();
-
-rows.forEach(item=>{
-const tr=document.createElement('tr');
-const values=[
-item.customer_name+' / '+item.mobile,
-item.loan_product,
-money(item.required_loan),
-money(item.estimated_eligibility),
-new Date(item.created_at).toLocaleDateString('en-IN')
-];
-values.forEach(value=>{
-const td=document.createElement('td');
-td.textContent=value;
-tr.appendChild(td);
-});
-body.appendChild(tr);
-});
+ const body=document.getElementById("leadRows");
+ body.replaceChildren();
+ if(!rows.length){
+  const tr=document.createElement("tr");
+  const td=document.createElement("td");
+  td.colSpan=6;td.className="empty";td.textContent="No customer records found.";
+  tr.appendChild(td);body.appendChild(tr);return;
+ }
+ rows.forEach(item=>{
+  const tr=document.createElement("tr");
+  const values=[
+   item.customer_name+" / "+item.mobile,
+   item.loan_product,
+   money(item.monthly_income),
+   money(item.required_loan),
+   money(item.estimated_eligibility),
+   new Date(item.created_at).toLocaleDateString("en-IN")
+  ];
+  values.forEach(value=>{
+   const td=document.createElement("td");
+   td.textContent=value??"";
+   tr.appendChild(td);
+  });
+  body.appendChild(tr);
+ });
 }
 
 function filterLeads(){
-const q=document.getElementById('search').value.toLowerCase();
-renderLeads(allLeads.filter(x=>
-(x.customer_name||'').toLowerCase().includes(q)||
-(x.mobile||'').includes(q)
-));
+ const q=document.getElementById("searchLeads").value.toLowerCase();
+ renderLeads(currentLeads.filter(x=>
+  (x.customer_name||"").toLowerCase().includes(q)||
+  (x.mobile||"").includes(q)
+ ));
 }
 
-// Restore existing staff session
-db.auth.getSession().then(({data})=>{
-if(data.session){
-showDashboard(data.session.user);
-loadLeads();
+function resetForm(){
+ const ids=["customerName","mobile","dob","city","cibil","income",
+ "workExperience","businessVintage","propertyType","propertyLocation",
+ "propertyValue","requiredLoan"];
+ ids.forEach(id=>document.getElementById(id).value="");
+ document.getElementById("emi").value="0";
+ document.getElementById("interestRate").value="9";
+ document.getElementById("tenure").value="20";
+ document.getElementById("employment").value="Salaried";
+ document.getElementById("product").value="Home Loan";
+ employmentChanged();
+ document.getElementById("resultBox").classList.add("hidden");
+ msg("saveMessage","");
 }
+
+db.auth.getSession().then(({data,error})=>{
+ if(error){console.error(error);return;}
+ if(data.session)showApp(data.session.user);
 });
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  document.getElementById("appScreen").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+ }
+});
+
+renderBanks();
+employmentChanged();
 </script>
 </body>
 </html>
