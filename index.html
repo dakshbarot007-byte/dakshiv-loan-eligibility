@@ -1,484 +1,1900 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dakshiv Finserv | Smart Loan Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dakshiv Finserv | Loan Policy Portal</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--n:#101b32;--n2:#1b2d4b;--g:#c9a45c;--bg:#f4f6fa;--white:#fff;--tx:#26344a;--mut:#788397;--line:#e5e9f0;--green:#16865b;--red:#bd4b4b;--orange:#b7791f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-#loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#0c172b,#263b5e)}
-.login{background:white;padding:32px;border-radius:18px;width:100%;max-width:410px;box-shadow:0 20px 55px #0003}
-.logo{width:58px;height:58px;border:2px solid var(--g);border-radius:15px;display:grid;place-items:center;color:var(--g);font-weight:900;font-size:23px;margin:auto}
-.brand{text-align:center;font-size:22px;font-weight:900;color:var(--n);margin-top:12px}.tag{text-align:center;color:var(--g);font-size:10px;letter-spacing:3px;margin:6px 0 25px}
-.login h3{text-align:center}.sub{text-align:center;color:var(--mut);font-size:12px;margin-bottom:22px}
-.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:bold;color:#56637a;margin-bottom:6px}
-.field input,.field select{width:100%;padding:11px;border:1px solid #dce2eb;border-radius:8px;background:white;min-height:42px;outline:none}
-.field input:focus,.field select:focus{border-color:var(--g)}
-.btn{border:0;border-radius:8px;padding:11px 15px;font-weight:bold}.primary{background:var(--g);color:#172238}.dark{background:var(--n);color:white}.light{background:#eef1f5;color:#39465a}.block{width:100%}
-#loginMessage{color:var(--red);font-size:12px;text-align:center;margin-top:10px}
-header{height:68px;background:var(--n);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
-.headbrand{display:flex;align-items:center;gap:11px}.headlogo{width:40px;height:40px;border:1px solid var(--g);border-radius:10px;color:var(--g);display:grid;place-items:center;font-weight:900}
-.headbrand strong{font-size:15px}.headbrand small{display:block;color:#e1c889;font-size:9px;letter-spacing:2px;margin-top:4px}
-.headright{display:flex;gap:10px;align-items:center}.headright button{background:#263957;color:white;border:1px solid #45536b;padding:8px 11px;border-radius:7px}
+:root{
+ --navy:#101c33;
+ --navy2:#203553;
+ --gold:#c5a15b;
+ --goldlight:#f6efdf;
+ --bg:#f3f5f9;
+ --white:#ffffff;
+ --text:#26344b;
+ --muted:#718096;
+ --line:#e0e6ef;
+ --green:#14845b;
+ --red:#b83c45;
+ --orange:#a46c17;
+ --shadow:0 5px 22px rgba(16,28,51,.06);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.hidden{display:none!important}
+h1,h2,h3,h4,p{margin-top:0}
+button,input,select{outline:none}
+input:focus,select:focus{
+ border-color:var(--gold)!important;
+ box-shadow:0 0 0 3px rgba(197,161,91,.15);
+}
+.btn{
+ border:0;border-radius:9px;padding:12px 17px;
+ font-size:13px;font-weight:700;
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:7px;
+}
+.btn-gold{
+ background:linear-gradient(135deg,#dfc489,#bf984e);
+ color:#172238;
+}
+.btn-navy{background:var(--navy);color:white}
+.btn-light{background:#e9eef5;color:var(--navy)}
+.btn-outline{
+ border:1px solid var(--line);
+ background:white;color:var(--navy);
+}
+.full{width:100%}
+#loginScreen{
+ min-height:100vh;display:grid;place-items:center;
+ padding:20px;
+ background:radial-gradient(circle at top right,#344b6c,#101c33 65%);
+}
+.login-card{
+ width:100%;max-width:420px;background:white;
+ border-radius:20px;padding:30px;
+ box-shadow:0 20px 65px #0003;
+ border-top:5px solid var(--gold);
+}
+.logo{
+ display:grid;place-items:center;
+ width:65px;height:65px;
+ border:2px solid var(--gold);
+ border-radius:16px;color:var(--gold);
+ font-size:25px;font-weight:900;
+ background:var(--navy);
+}
+.login-card .logo{margin:0 auto 15px}
+.brand{
+ text-align:center;font-size:23px;
+ font-weight:900;color:var(--navy);
+}
+.tag{
+ text-align:center;letter-spacing:3px;
+ color:#a77d35;font-size:11px;
+ font-weight:bold;margin:7px 0 26px;
+}
+.login-card h2{
+ text-align:center;font-size:19px;
+ margin-bottom:7px;color:var(--navy);
+}
+.sub{
+ text-align:center;color:var(--muted);
+ font-size:12px;margin-bottom:22px;
+}
+.field{margin-bottom:15px;min-width:0}
+.field label{
+ display:block;font-size:12px;font-weight:700;
+ color:#53627a;margin-bottom:7px;
+}
+.field input,.field select,.search input,.search select{
+ width:100%;padding:11px 12px;
+ border:1px solid var(--line);
+ border-radius:9px;background:white;
+ color:var(--text);min-height:43px;
+}
+#loginMessage{color:var(--red);font-size:12px;margin-top:12px}
+header{
+ position:sticky;top:0;z-index:30;
+ background:var(--navy);color:white;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ min-height:70px;padding:10px 22px;
+ border-bottom:3px solid var(--gold);
+}
+.headbrand,.headright{
+ display:flex;align-items:center;gap:10px;
+}
+.headbrand .logo{width:43px;height:43px;font-size:17px}
+.headbrand strong{font-size:17px;letter-spacing:.5px}
+.headbrand small{
+ display:block;color:#e2c990;
+ font-size:9px;letter-spacing:2px;margin-top:4px;
+}
+.headright button{
+ color:white;background:#263a58;
+ border:1px solid #425470;border-radius:8px;
+ padding:9px 12px;font-size:12px;
+}
+#userEmail{
+ font-size:11px;color:#d3dced;
+ max-width:200px;overflow:hidden;text-overflow:ellipsis;
+}
 #menuBtn{display:none}
-.layout{display:flex;min-height:calc(100vh - 68px)}
-aside{width:225px;background:white;border-right:1px solid var(--line);padding:18px 12px;flex-shrink:0}
-.navlabel{font-size:10px;color:#9ba4b2;font-weight:bold;letter-spacing:1px;padding:12px}
-.nav{width:100%;border:0;background:white;text-align:left;padding:12px;border-radius:8px;color:#536078;font-size:13px;font-weight:bold;margin:2px 0}
-.nav:hover,.nav.active{background:#f7f1e5;color:#8b692d}
-main{padding:25px;max-width:1500px;width:100%;margin:auto;min-width:0}
-.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-h1{font-size:23px;color:var(--n);margin:0 0 5px}.pagehead p{font-size:12px;color:var(--mut);margin:0}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
-.stat,.panel{background:white;border:1px solid #edf0f5;border-radius:12px;padding:17px;box-shadow:0 5px 20px #1b2d4b0a}
-.stat small{color:var(--mut);font-size:11px}.stat strong{display:block;font-size:25px;color:var(--n);margin-top:9px}
-.panel{margin-bottom:17px}.panel h3{font-size:15px;color:var(--n);margin:0 0 15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+aside{
+ width:230px;flex-shrink:0;background:white;
+ border-right:1px solid var(--line);
+ padding:17px 12px;
+}
+.navlabel{
+ font-size:10px;letter-spacing:1.5px;
+ color:#8b97aa;font-weight:bold;padding:14px 10px 7px;
+}
+.nav{
+ display:flex;align-items:center;gap:11px;
+ width:100%;text-align:left;border:0;
+ background:transparent;color:#53627a;
+ padding:13px 11px;border-radius:9px;
+ font-size:13px;font-weight:700;margin:3px 0;
+}
+.nav:hover,.nav.active{
+ background:var(--goldlight);color:#896323;
+}
+.nav.active{border-left:3px solid var(--gold)}
+.navicon{width:20px;text-align:center;font-size:17px}
+main{flex:1;min-width:0;padding:24px;max-width:1600px}
+.pagehead{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:12px;
+ margin-bottom:20px;flex-wrap:wrap;
+}
+.pagehead h1{
+ font-size:25px;color:var(--navy);
+ margin:0 0 6px;letter-spacing:-.5px;
+}
+.pagehead p{font-size:13px;color:var(--muted);margin:0}
+.hero{
+ background:linear-gradient(120deg,var(--navy),#294568);
+ color:white;padding:25px;border-radius:16px;
+ margin-bottom:20px;border-bottom:3px solid var(--gold);
+}
+.hero h2{font-size:24px;margin-bottom:8px}
+.hero p{font-size:13px;color:#d2dced;line-height:1.6}
+.hero .eyebrow{
+ color:#e4c588;font-size:10px;letter-spacing:2px;
+ font-weight:bold;margin-bottom:12px;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:13px;margin-bottom:20px;
+}
+.stat,.panel{
+ background:white;border:1px solid var(--line);
+ border-radius:13px;box-shadow:var(--shadow);
+}
+.stat{padding:17px;border-top:3px solid var(--gold)}
+.stat small{font-size:12px;color:var(--muted)}
+.stat strong{
+ display:block;color:var(--navy);
+ font-size:26px;margin-top:8px;
+}
+.panel{padding:19px;margin-bottom:18px}
+.panel h3{
+ font-size:17px;color:var(--navy);margin-bottom:16px;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:0 15px;
+}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.section{grid-column:1/-1;color:#96743b;font-size:11px;font-weight:bold;border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:12px}
-.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
-table{border-collapse:collapse;width:100%;min-width:650px}th{background:#f5f7fa;color:#758096;font-size:11px;text-align:left;padding:11px}td{font-size:12px;padding:12px;border-bottom:1px solid #edf0f4;color:#536078;vertical-align:top}
-.tablewrap{overflow-x:auto}
-.pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:bold}
-.good{background:#e8f6ef;color:var(--green)}.bad{background:#ffeded;color:var(--red)}.warn{background:#fff3df;color:var(--orange)}.neutral{background:#edf0f5;color:#66748b}
-.search{display:flex;gap:9px;margin-bottom:15px;flex-wrap:wrap}.search input,.search select{padding:10px;border:1px solid var(--line);border-radius:8px;min-width:130px}.search input{flex:1}
-.policygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.policy{border:1px solid var(--line);border-radius:10px;padding:14px}.policy h4{margin:8px 0;color:var(--n);font-size:14px}.policy p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6;color:#58657a}
-.notice{background:#f5f7fa;padding:12px;border-radius:8px;font-size:11px;color:#69768b;line-height:1.6;margin:12px 0}
-.result{background:#f8f4e9;border:1px solid #eadfc8;border-radius:10px;padding:15px;margin-top:15px}
-.resultstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.resultstats small{display:block;font-size:10px;color:#8b7958}.resultstats strong{display:block;font-size:16px;color:var(--n);margin-top:5px}
-.matchcard{border:1px solid var(--line);border-radius:11px;padding:15px;margin:10px 0;background:#fff}
-.matchtop{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-.matchcard h4{margin:9px 0 5px;color:var(--n);font-size:14px}
-.matchcard p{font-size:12px;color:#647188;line-height:1.6;margin:6px 0}
-.matchreason{font-size:11px;color:#6b7586;background:#f6f7f9;padding:9px;border-radius:7px;margin-top:9px}
-.empty,.loading{text-align:center;padding:25px;color:#8994a6;font-size:12px}
-.footer{text-align:center;color:#a0a8b5;font-size:10px;padding:15px}
-#toast{position:fixed;right:15px;bottom:15px;background:var(--n);color:white;padding:13px 17px;border-radius:9px;z-index:50;font-size:12px;max-width:90vw}
-@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}aside{width:190px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){
- header{height:62px;padding:0 12px}.headbrand strong{font-size:13px}.headbrand small{font-size:8px}#menuBtn{display:block}
- .headright span{display:none}.layout{display:block}aside{display:none;position:fixed;top:62px;bottom:0;left:0;width:245px;z-index:20;box-shadow:8px 0 25px #0002}
- aside.open{display:block}main{padding:16px 12px}.pagehead h1{font-size:20px}
- .grid,.grid.two{grid-template-columns:1fr}.policygrid{grid-template-columns:1fr}
- .cards{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}
+.section{
+ grid-column:1/-1;color:#927039;
+ font-size:11px;font-weight:800;letter-spacing:1px;
+ border-bottom:1px solid var(--line);
+ padding:13px 0 10px;margin:0 0 15px;
+}
+.actions{
+ display:flex;justify-content:flex-end;
+ flex-wrap:wrap;gap:9px;margin-top:12px;
+}
+.search{
+ display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;
+}
+.search input{flex:1;min-width:150px}
+.search select{width:auto;min-width:125px}
+.policygrid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+.policy,.matchcard{
+ background:white;border:1px solid var(--line);
+ border-radius:12px;padding:16px;
+ overflow-wrap:anywhere;
+}
+.policy{border-top:3px solid var(--gold)}
+.policyhead,.matchtop{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.bankicon{
+ width:42px;height:42px;
+ display:grid;place-items:center;
+ border-radius:10px;background:var(--navy);
+ color:#e5c98b;font-size:16px;font-weight:800;
+}
+.policy h4,.matchcard h4{
+ color:var(--navy);font-size:17px;margin:12px 0 7px;
+}
+.policy p,.matchcard p{
+ color:#53627a;font-size:13px;
+ line-height:1.65;white-space:pre-wrap;
+}
+.pill{
+ display:inline-block;border-radius:20px;
+ padding:5px 10px;font-size:10px;font-weight:bold;
+}
+.good{background:#e6f5ed;color:var(--green)}
+.warn{background:#fff2dc;color:var(--orange)}
+.bad{background:#ffebed;color:var(--red)}
+.neutral{background:#edf1f6;color:#58677d}
+.notice{
+ background:#edf2f8;border-left:3px solid #7186a6;
+ padding:12px 14px;border-radius:8px;
+ font-size:12px;color:#52647d;line-height:1.6;
+ margin:12px 0;
+}
+.criteria{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:7px;margin:12px 0;
+}
+.criterion{
+ background:#f3f6fa;border-radius:7px;padding:9px;
+ font-size:11px;color:#637189;
+}
+.criterion b{display:block;color:var(--navy);margin-top:4px}
+details{margin-top:12px}
+summary{
+ color:#88662c;font-weight:bold;font-size:12px;
+ cursor:pointer;padding:6px 0;
+}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th{
+ text-align:left;background:#eef2f7;
+ color:#53627a;font-size:11px;padding:12px;
+}
+td{
+ padding:12px;font-size:12px;
+ border-bottom:1px solid var(--line);
+}
+.empty,.loading{
+ padding:25px;text-align:center;
+ color:var(--muted);font-size:13px;
+}
+.result{
+ background:var(--goldlight);border:1px solid #e4d3ad;
+ border-radius:12px;padding:15px;margin-top:15px;
+}
+.resultstats{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+}
+.resultstats small{font-size:11px;color:#79643e}
+.resultstats strong{
+ display:block;font-size:19px;color:var(--navy);margin-top:6px;
+}
+.matchcard{margin-bottom:12px}
+.matchreason{
+ background:#f3f6fa;padding:11px;border-radius:8px;
+ font-size:12px;line-height:1.6;color:#53627a;
+}
+.footer{
+ text-align:center;font-size:10px;
+ color:#8995a8;padding:18px;letter-spacing:1px;
+}
+#toast{
+ position:fixed;bottom:16px;right:16px;
+ z-index:100;background:var(--navy);color:white;
+ padding:13px 17px;border-radius:10px;
+ max-width:90vw;font-size:13px;
+ box-shadow:var(--shadow);
+}
+@media(max-width:1050px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ aside{width:190px}
+}
+@media(max-width:760px){
+ header{padding:9px 10px;min-height:62px}
+ .headbrand strong{font-size:13px}
+ .headbrand small{font-size:8px}
+ .headbrand .logo{width:34px;height:34px;font-size:14px}
+ #userEmail,#refreshBtn{display:none}
+ #menuBtn{display:inline-flex}
+ .layout{display:block}
+ aside{
+ display:none;position:fixed;top:62px;bottom:0;
+ left:0;z-index:25;width:245px;
+ overflow:auto;box-shadow:10px 0 30px #0002;
+ }
+ aside.open{display:block}
+ main{padding:15px 11px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .policygrid{grid-template-columns:1fr}
+ .pagehead h1{font-size:21px}
+ .panel{padding:14px}
+ .stat{padding:12px}
+ .stat strong{font-size:22px}
+ .hero{padding:18px}
+ .hero h2{font-size:20px}
+}
+@media(max-width:480px){
+ .grid,.grid.two{grid-template-columns:1fr}
  .resultstats{grid-template-columns:1fr 1fr}
+ .actions .btn{flex:1}
+ .headright button{padding:8px}
 }
 </style>
 </head>
+
 <body>
 
 <div id="loginScreen">
- <div class="login">
-  <div class="logo">DF</div><div class="brand">DAKSHIV FINSERV</div><div class="tag">GROW WITH US.</div>
-  <h3>Staff Login</h3><div class="sub">Smart Loan Eligibility Portal</div>
+ <div class="login-card">
+  <div class="logo">DF</div>
+  <div class="brand">DAKSHIV FINSERV</div>
+  <div class="tag">GROW WITH US.</div>
+  <h2>Staff Secure Login</h2>
+  <div class="sub">Loan Policy & Eligibility Portal</div>
+
   <form id="loginForm">
-   <div class="field"><label>Email Address</label><input id="email" type="email" required autocomplete="username"></div>
-   <div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div>
-   <button class="btn primary block" id="loginBtn">Secure Login</button>
+   <div class="field">
+    <label>Email Address</label>
+    <input id="email" type="email" required autocomplete="username">
+   </div>
+   <div class="field">
+    <label>Password</label>
+    <input id="password" type="password" required
+    autocomplete="current-password">
+   </div>
+   <button class="btn btn-gold full" id="loginBtn">
+    Secure Login
+   </button>
    <div id="loginMessage"></div>
   </form>
  </div>
 </div>
 
 <div id="app" class="hidden">
+
 <header>
  <div class="headbrand">
-  <button id="menuBtn">☰</button><div class="headlogo">DF</div>
-  <div><strong>DAKSHIV FINSERV</strong><small>GROW WITH US.</small></div>
+  <button id="menuBtn" class="btn btn-outline">☰</button>
+  <div class="logo">DF</div>
+  <div>
+   <strong>DAKSHIV FINSERV</strong>
+   <small>GROW WITH US.</small>
+  </div>
  </div>
- <div class="headright"><span id="userEmail"></span><button id="refreshBtn">↻ Refresh</button><button id="logoutBtn">Logout</button></div>
+ <div class="headright">
+  <span id="userEmail"></span>
+  <button id="refreshBtn">↻ Refresh</button>
+  <button id="logoutBtn">Logout</button>
+ </div>
 </header>
+
 <div class="layout">
+
 <aside id="sidebar">
- <div class="navlabel">MAIN MENU</div>
- <button class="nav active" data-page="dashboard">▦ &nbsp; Dashboard</button>
- <button class="nav" data-page="new">＋ &nbsp; New Customer</button>
- <button class="nav" data-page="records">▤ &nbsp; Customer Records</button>
- <div class="navlabel">LOAN TOOLS</div>
- <button class="nav" data-page="calculator">⌗ &nbsp; Eligibility Calculator</button>
- <button class="nav" data-page="policies">▣ &nbsp; Bank Policies</button>
- <button class="nav" data-page="matching">✦ &nbsp; Smart Bank Matching</button>
+ <div class="navlabel">WORKSPACE</div>
+ <button class="nav active" data-page="dashboard">
+  <span class="navicon">▦</span> Dashboard
+ </button>
+ <button class="nav" data-page="new">
+  <span class="navicon">＋</span> New Enquiry
+ </button>
+ <button class="nav" data-page="records">
+  <span class="navicon">▤</span> Customer Records
+ </button>
+
+ <div class="navlabel">LOAN INTELLIGENCE</div>
+ <button class="nav" data-page="policies">
+  <span class="navicon">▣</span> Bank Policies
+ </button>
+ <button class="nav" data-page="matching">
+  <span class="navicon">◎</span> Smart Matching
+ </button>
+ <button class="nav" data-page="calculator">
+  <span class="navicon">⌗</span> EMI Calculator
+ </button>
 </aside>
 
 <main>
+
+<!-- DASHBOARD -->
+
 <section class="page" id="page-dashboard">
- <div class="pagehead"><div><h1>Dashboard</h1><p>Dakshiv Finserv business overview.</p></div><button class="btn primary" onclick="go('new')">＋ New Enquiry</button></div>
- <div class="cards">
-  <div class="stat"><small>Total Customers</small><strong id="totalCount">—</strong></div>
-  <div class="stat"><small>Home Loan</small><strong id="hlCount">—</strong></div>
-  <div class="stat"><small>LAP</small><strong id="lapCount">—</strong></div>
-  <div class="stat"><small>Active Policies</small><strong id="activeCount">—</strong></div>
+
+ <div class="hero">
+  <div class="eyebrow">DAKSHIV FINSERV · STAFF PORTAL</div>
+  <h2>Loan Intelligence Dashboard</h2>
+  <p>Manage customer enquiries, lender policies and
+  Home Loan / LAP eligibility from one workspace.</p>
+  <button class="btn btn-gold" onclick="go('matching')">
+   Find Suitable Banks →
+  </button>
  </div>
- <div class="panel"><h3>Recent Customer Enquiries</h3><div id="recent" class="loading">Loading...</div></div>
- <div class="notice">Eligibility estimates and matching suggestions are preliminary. Final credit decision and sanction are solely with the respective lender.</div>
+
+ <div class="cards">
+  <div class="stat">
+   <small>Customer Enquiries</small>
+   <strong id="totalCount">—</strong>
+  </div>
+  <div class="stat">
+   <small>Home Loan</small>
+   <strong id="hlCount">—</strong>
+  </div>
+  <div class="stat">
+   <small>LAP</small>
+   <strong id="lapCount">—</strong>
+  </div>
+  <div class="stat">
+   <small>Available Policies</small>
+   <strong id="activeCount">—</strong>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="pagehead">
+   <h1>Recent Enquiries</h1>
+   <button class="btn btn-gold" onclick="go('new')">
+    ＋ New Enquiry
+   </button>
+  </div>
+  <div id="recent" class="loading">Loading...</div>
+ </div>
+
+ <div class="notice">
+  Eligibility results are preliminary. Final approval,
+  sanction and disbursement depend on the respective lender.
+ </div>
+
 </section>
 
-<section class="page hidden" id="page-new">
- <div class="pagehead"><div><h1>New Customer Enquiry</h1><p>Enter customer and loan requirement details.</p></div></div>
- <form id="customerForm" class="panel">
- <div class="grid">
-  <div class="section">CUSTOMER DETAILS</div>
-  <div class="field"><label>Customer Name *</label><input id="customerName" required></div>
-  <div class="field"><label>Mobile Number *</label><input id="mobile" maxlength="10" inputmode="numeric" required></div>
-  <div class="field"><label>Date of Birth</label><input id="dob" type="date"></div>
-  <div class="field"><label>City</label><input id="city" value="Surat"></div>
-  <div class="field"><label>CIBIL Score</label><input id="cibil" type="number" min="300" max="900"></div>
-  <div class="field"><label>Loan Product *</label><select id="product"><option>Home Loan</option><option>LAP</option></select></div>
-  <div class="section">EMPLOYMENT & INCOME</div>
-  <div class="field"><label>Employment Type *</label><select id="employment"><option>Salaried</option><option>Self Employed</option></select></div>
-  <div class="field"><label>Monthly Income (₹) *</label><input id="income" type="number" min="1" required></div>
-  <div class="field"><label>Existing Monthly EMI (₹)</label><input id="existingEmi" type="number" min="0" value="0"></div>
-  <div class="field"><label>Work Experience (Months)</label><input id="workExperience" type="number" min="0" value="0"></div>
-  <div class="field"><label>Business Vintage (Months)</label><input id="businessVintage" type="number" min="0" value="0"></div>
-  <div class="section">PROPERTY & LOAN REQUIREMENT</div>
-  <div class="field"><label>Property Type</label><select id="propertyType"><option value="">Select</option><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Plot</option><option>Other</option></select></div>
-  <div class="field"><label>Property Location</label><input id="propertyLocation"></div>
-  <div class="field"><label>Property Value (₹)</label><input id="propertyValue" type="number" min="0"></div>
-  <div class="field"><label>Required Loan (₹) *</label><input id="requiredLoan" type="number" min="1" required></div>
-  <div class="field"><label>Indicative Interest Rate (%)</label><input id="interestRate" type="number" min="1" max="30" step=".01" value="9"></div>
-  <div class="field"><label>Tenure (Years)</label><select id="tenure"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select></div>
+<!-- BANK POLICY DIRECTORY -->
+
+<section class="page hidden" id="page-policies">
+
+ <div class="pagehead">
+  <div>
+   <h1>Bank & NBFC Policies</h1>
+   <p>Verified database policy directory · Home Loan & LAP</p>
+  </div>
+  <button class="btn btn-outline" id="reloadPolicies">
+   ↻ Refresh
+  </button>
  </div>
+
+ <div class="cards">
+  <div class="stat">
+   <small>Available Lenders</small>
+   <strong id="lenderCount">—</strong>
+  </div>
+  <div class="stat">
+   <small>Available Policies</small>
+   <strong id="policyActive">—</strong>
+  </div>
+  <div class="stat">
+   <small>Home Loan Policies</small>
+   <strong id="policyHL">—</strong>
+  </div>
+  <div class="stat">
+   <small>LAP Policies</small>
+   <strong id="policyLAP">—</strong>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="search">
+   <input id="policySearch" placeholder="Search bank / NBFC name">
+   <select id="policyProduct">
+    <option value="">All Products</option>
+    <option>Home Loan</option>
+    <option>LAP</option>
+   </select>
+  </div>
+  <div class="notice" id="policyMessage">Loading policies...</div>
+  <div class="policygrid" id="policyCards"></div>
+ </div>
+
+</section>
+
+<!-- NEW CUSTOMER -->
+
+<section class="page hidden" id="page-new">
+
+ <div class="pagehead">
+  <div>
+   <h1>New Customer Enquiry</h1>
+   <p>Enter customer and loan requirement details.</p>
+  </div>
+ </div>
+
+ <form id="customerForm" class="panel">
+
+ <div class="grid">
+
+  <div class="section">CUSTOMER PROFILE</div>
+
+  <div class="field">
+   <label>Customer Name *</label>
+   <input id="customerName" required>
+  </div>
+
+  <div class="field">
+   <label>Mobile Number *</label>
+   <input id="mobile" inputmode="numeric" maxlength="10"
+   pattern="[6-9][0-9]{9}" required>
+  </div>
+
+  <div class="field">
+   <label>Date of Birth</label>
+   <input id="dob" type="date">
+  </div>
+
+  <div class="field">
+   <label>City</label>
+   <input id="city" value="Surat">
+  </div>
+
+  <div class="field">
+   <label>CIBIL Score</label>
+   <input id="cibil" type="number" min="300" max="900">
+  </div>
+
+  <div class="field">
+   <label>Loan Product *</label>
+   <select id="product">
+    <option>Home Loan</option>
+    <option>LAP</option>
+   </select>
+  </div>
+
+  <div class="section">INCOME & EMPLOYMENT</div>
+
+  <div class="field">
+   <label>Employment Type</label>
+   <select id="employment">
+    <option>Salaried</option>
+    <option>Self Employed</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Monthly Income (₹) *</label>
+   <input id="income" type="number" min="1" required>
+  </div>
+
+  <div class="field">
+   <label>Existing EMI (₹)</label>
+   <input id="existingEmi" type="number" min="0" value="0">
+  </div>
+
+  <div class="field">
+   <label>Employment Experience (Months)</label>
+   <input id="workExperience" type="number" min="0">
+  </div>
+
+  <div class="field">
+   <label>Business Vintage (Months)</label>
+   <input id="businessVintage" type="number" min="0">
+  </div>
+
+  <div class="section">PROPERTY & LOAN DETAILS</div>
+
+  <div class="field">
+   <label>Property Type</label>
+   <select id="propertyType">
+    <option value="">Select Property</option>
+    <option>Residential</option>
+    <option>Commercial</option>
+    <option>Industrial</option>
+    <option>Plot</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Property Location</label>
+   <input id="propertyLocation">
+  </div>
+
+  <div class="field">
+   <label>Property Value (₹)</label>
+   <input id="propertyValue" type="number" min="0">
+  </div>
+
+  <div class="field">
+   <label>Required Loan (₹) *</label>
+   <input id="requiredLoan" type="number" min="1" required>
+  </div>
+
+  <div class="field">
+   <label>Indicative ROI (%)</label>
+   <input id="interestRate" type="number"
+   min="1" max="30" step=".01" value="9" required>
+  </div>
+
+  <div class="field">
+   <label>Tenure (Years)</label>
+   <select id="tenure">
+    <option>5</option>
+    <option>10</option>
+    <option>15</option>
+    <option selected>20</option>
+    <option>25</option>
+    <option>30</option>
+   </select>
+  </div>
+
+ </div>
+
  <div id="customerEstimate"></div>
- <div class="actions"><button type="reset" class="btn light">Clear</button><button type="button" class="btn dark" id="estimateBtn">Calculate Estimate</button><button class="btn primary" id="saveBtn">Save Enquiry</button></div>
+
+ <div class="actions">
+  <button type="reset" class="btn btn-light">Clear</button>
+  <button type="button" class="btn btn-navy" id="estimateBtn">
+   Calculate Estimate
+  </button>
+  <button class="btn btn-gold" id="saveBtn">Save Enquiry</button>
+ </div>
+
  </form>
 </section>
 
+<!-- CUSTOMER RECORDS -->
+
 <section class="page hidden" id="page-records">
- <div class="pagehead"><div><h1>Customer Records</h1><p>Search saved customer enquiries.</p></div></div>
- <div class="panel"><div class="search"><input id="recordSearch" placeholder="Search name or mobile"><select id="recordProduct"><option value="">All Products</option><option>Home Loan</option><option>LAP</option></select></div><div id="recordsTable" class="loading">Loading...</div></div>
-</section>
-
-<section class="page hidden" id="page-calculator">
- <div class="pagehead"><div><h1>Eligibility Calculator</h1><p>Indicative EMI and eligibility calculation.</p></div></div>
- <div class="panel">
-  <div class="grid two">
-   <div class="field"><label>Loan Product</label><select id="calcProduct"><option>Home Loan</option><option>LAP</option></select></div>
-   <div class="field"><label>Monthly Income (₹)</label><input id="calcIncome" type="number"></div>
-   <div class="field"><label>Existing EMI (₹)</label><input id="calcEmi" type="number" value="0"></div>
-   <div class="field"><label>Property Value (₹)</label><input id="calcValue" type="number"></div>
-   <div class="field"><label>Interest Rate (%)</label><input id="calcRate" type="number" value="9" step=".01"></div>
-   <div class="field"><label>Tenure (Years)</label><select id="calcTenure"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select></div>
+ <div class="pagehead">
+  <div>
+   <h1>Customer Records</h1>
+   <p>Search and review saved loan enquiries.</p>
   </div>
-  <button class="btn primary" id="calcBtn">Calculate</button><div id="calcResult"></div>
-  <div class="notice">Illustrative calculator only. Assumed FOIR 50%; assumed LTV Home Loan 80% and LAP 60%. These are not confirmed lender rules.</div>
+ </div>
+ <div class="panel">
+  <div class="search">
+   <input id="recordSearch" placeholder="Customer name or mobile">
+   <select id="recordProduct">
+    <option value="">All Products</option>
+    <option>Home Loan</option>
+    <option>LAP</option>
+   </select>
+  </div>
+  <div id="recordsTable" class="loading">Loading...</div>
  </div>
 </section>
 
-<section class="page hidden" id="page-policies">
- <div class="pagehead"><div><h1>Bank Policies</h1><p>Policies loaded from your Supabase database.</p></div><button class="btn primary" id="reloadPolicies">↻ Reload</button></div>
- <div class="cards">
-  <div class="stat"><small>Total Lenders</small><strong id="lenderCount">—</strong></div>
-  <div class="stat"><small>Active Policies</small><strong id="policyActive">—</strong></div>
-  <div class="stat"><small>Pending Policies</small><strong id="policyPending">—</strong></div>
-  <div class="stat"><small>Products</small><strong>HL / LAP</strong></div>
- </div>
- <div class="panel">
-  <div class="search"><input id="policySearch" placeholder="Search lender"><select id="policyProduct"><option value="">All Products</option><option>Home Loan</option><option>LAP</option></select><select id="policyStatus"><option value="">All Status</option><option value="available">Available</option><option value="pending">Pending</option></select></div>
-  <div id="policyMessage" class="notice">Loading...</div><div id="policyCards" class="policygrid"></div>
- </div>
-</section>
+<!-- SMART MATCHING -->
 
 <section class="page hidden" id="page-matching">
- <div class="pagehead"><div><h1>Smart Bank Matching</h1><p>Compare customer details against available structured lender criteria.</p></div><button class="btn primary" id="reloadMatching">↻ Refresh Policies</button></div>
- <div class="panel">
-  <h3>Customer Profile for Matching</h3>
+
+ <div class="pagehead">
+  <div>
+   <h1>Smart Bank Matching</h1>
+   <p>Compare customer profile with lender policy criteria.</p>
+  </div>
+  <button class="btn btn-outline" id="reloadMatching">
+   ↻ Refresh Policies
+  </button>
+ </div>
+
+ <form id="matchForm" class="panel">
+
+  <h3>Customer Eligibility Profile</h3>
+
   <div class="grid">
-   <div class="field"><label>Customer Name (Optional)</label><input id="mName" placeholder="Customer name"></div>
-   <div class="field"><label>Loan Product *</label><select id="mProduct"><option>Home Loan</option><option>LAP</option></select></div>
-   <div class="field"><label>Employment Type *</label><select id="mEmployment"><option>Salaried</option><option>Self Employed</option></select></div>
-   <div class="field"><label>CIBIL Score</label><input id="mCibil" type="number" min="300" max="900" placeholder="e.g. 750"></div>
-   <div class="field"><label>Monthly Income (₹)</label><input id="mIncome" type="number" min="0"></div>
-   <div class="field"><label>Date of Birth</label><input id="mDob" type="date"></div>
-   <div class="field"><label>Existing Monthly EMI (₹)</label><input id="mExistingEmi" type="number" min="0" value="0"></div>
-   <div class="field"><label>Required Loan Amount (₹)</label><input id="mLoan" type="number" min="0"></div>
-   <div class="field"><label>Property Value (₹)</label><input id="mPropertyValue" type="number" min="0"></div>
-   <div class="field"><label>Property Type</label><select id="mPropertyType"><option value="">Not Specified</option><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Plot</option><option>Other</option></select></div>
-   <div class="field"><label>Tenure Required (Years)</label><input id="mTenure" type="number" min="1" value="20"></div>
-   <div class="field"><label>Indicative Interest Rate (%)</label><input id="mRate" type="number" min="1" max="30" step=".01" value="9"></div>
-   <div class="field"><label>Work Experience (Months)</label><input id="mWorkVintage" type="number" min="0"></div>
-   <div class="field"><label>Business Vintage (Months)</label><input id="mBusinessVintage" type="number" min="0"></div>
+
+   <div class="section">PROFILE DETAILS</div>
+
+   <div class="field">
+    <label>Customer Name</label>
+    <input id="mName" placeholder="Optional">
+   </div>
+
+   <div class="field">
+    <label>Loan Product *</label>
+    <select id="mProduct">
+     <option>Home Loan</option>
+     <option>LAP</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Employment Type *</label>
+    <select id="mEmployment">
+     <option>Salaried</option>
+     <option>Self Employed</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>CIBIL Score</label>
+    <input id="mCibil" type="number" min="300" max="900"
+    placeholder="Example: 750">
+   </div>
+
+   <div class="field">
+    <label>Monthly Income (₹)</label>
+    <input id="mIncome" type="number" min="1">
+   </div>
+
+   <div class="field">
+    <label>Date of Birth</label>
+    <input id="mDob" type="date">
+   </div>
+
+   <div class="section">LOAN REQUIREMENT</div>
+
+   <div class="field">
+    <label>Required Loan (₹) *</label>
+    <input id="mLoan" type="number" min="1" required>
+   </div>
+
+   <div class="field">
+    <label>Existing EMI (₹)</label>
+    <input id="mExistingEmi" type="number" min="0" value="0">
+   </div>
+
+   <div class="field">
+    <label>Property Value (₹)</label>
+    <input id="mPropertyValue" type="number" min="0">
+   </div>
+
+   <div class="field">
+    <label>Property Type</label>
+    <select id="mPropertyType">
+     <option value="">Not Specified</option>
+     <option>Residential</option>
+     <option>Commercial</option>
+     <option>Industrial</option>
+     <option>Plot</option>
+     <option>Other</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Required Tenure (Years)</label>
+    <input id="mTenure" type="number" min="1" max="40" value="20">
+   </div>
+
+   <div class="field">
+    <label>Indicative ROI (%)</label>
+    <input id="mRate" type="number" min="1" max="30"
+    step=".01" value="9">
+   </div>
+
+   <div class="field">
+    <label>Employment Vintage (Months)</label>
+    <input id="mWorkVintage" type="number" min="0">
+   </div>
+
+   <div class="field">
+    <label>Business Vintage (Months)</label>
+    <input id="mBusinessVintage" type="number" min="0">
+   </div>
+
   </div>
-  <div class="actions"><button class="btn light" id="clearMatch">Clear</button><button class="btn primary" id="runMatch">Find Matching Lenders</button></div>
- </div>
+
+  <div class="actions">
+   <button type="reset" class="btn btn-light">Clear</button>
+   <button type="submit" class="btn btn-gold">
+    ◎ Find Matching Banks
+   </button>
+  </div>
+
+ </form>
+
  <div class="panel hidden" id="matchingResultsPanel">
+
   <h3 id="matchHeading">Matching Results</h3>
+
   <div class="cards">
-   <div class="stat"><small>Potential Matches</small><strong id="potentialCount">0</strong></div>
-   <div class="stat"><small>Manual Review</small><strong id="manualCount">0</strong></div>
-   <div class="stat"><small>Criteria Mismatch</small><strong id="mismatchCount">0</strong></div>
-   <div class="stat"><small>Policy Pending</small><strong id="matchPendingCount">0</strong></div>
+   <div class="stat">
+    <small>Preliminary Match</small>
+    <strong id="potentialCount">0</strong>
+   </div>
+   <div class="stat">
+    <small>Manual Review</small>
+    <strong id="manualCount">0</strong>
+   </div>
+   <div class="stat">
+    <small>Criteria Mismatch</small>
+    <strong id="mismatchCount">0</strong>
+   </div>
+   <div class="stat">
+    <small>Incomplete Policies</small>
+    <strong id="matchPendingCount">0</strong>
+   </div>
   </div>
-  <div class="notice">Potential Match means no mismatch was found in the structured criteria available in the database. It is not a lender approval or guaranteed eligibility. Free-text policy clauses always require manual review.</div>
+
+  <div class="notice">
+   Results use only the structured criteria stored in Supabase.
+   Missing criteria and free-text conditions require manual
+   verification. This is not a loan sanction.
+  </div>
+
   <div id="matchResults"></div>
+
  </div>
+
 </section>
-<div class="footer">DAKSHIV FINSERV · GROW WITH US.</div>
+
+<!-- CALCULATOR -->
+
+<section class="page hidden" id="page-calculator">
+
+ <div class="pagehead">
+  <div>
+   <h1>Loan Eligibility Calculator</h1>
+   <p>Indicative EMI and loan capacity calculation.</p>
+  </div>
+ </div>
+
+ <form id="calcForm" class="panel">
+
+  <div class="grid two">
+
+   <div class="field">
+    <label>Loan Product</label>
+    <select id="calcProduct">
+     <option>Home Loan</option>
+     <option>LAP</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Monthly Income (₹)</label>
+    <input id="calcIncome" type="number" min="1" required>
+   </div>
+
+   <div class="field">
+    <label>Existing EMI (₹)</label>
+    <input id="calcEmi" type="number" min="0" value="0">
+   </div>
+
+   <div class="field">
+    <label>Property Value (₹)</label>
+    <input id="calcValue" type="number" min="0">
+   </div>
+
+   <div class="field">
+    <label>Interest Rate (%)</label>
+    <input id="calcRate" type="number"
+    min="1" max="30" step=".01" value="9" required>
+   </div>
+
+   <div class="field">
+    <label>Tenure (Years)</label>
+    <select id="calcTenure">
+     <option>5</option>
+     <option>10</option>
+     <option>15</option>
+     <option selected>20</option>
+     <option>25</option>
+     <option>30</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Assumed FOIR (%)</label>
+    <input id="calcFoir" type="number"
+    min="1" max="100" value="50" required>
+   </div>
+
+   <div class="field">
+    <label>Assumed LTV (%)</label>
+    <input id="calcLtv" type="number"
+    min="1" max="100" value="80" required>
+   </div>
+
+  </div>
+
+  <button class="btn btn-gold">Calculate Eligibility</button>
+
+  <div id="calcResult"></div>
+
+  <div class="notice">
+   FOIR, LTV and interest rate are adjustable assumptions.
+   Actual lender criteria may differ.
+  </div>
+
+ </form>
+
+</section>
+
+<div class="footer">
+ DAKSHIV FINSERV · GROW WITH US.
+</div>
+
 </main>
 </div>
 </div>
+
 <div id="toast" class="hidden"></div>
 
 <script>
-const SUPABASE_URL="https://lkofdtlkxnqxykebtxao.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_OsnL3dYNt0roIuG5xPCumw_bykqxXEu";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let lenders=[],policies=[],joined=[],customers=[];
-const $=id=>document.getElementById(id);
-const money=v=>"₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:0});
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
-const dateText=v=>v?new Date(v).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—";
-function toast(t){$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3300)}
-function busy(b,on,label){b.disabled=on;if(on){b.dataset.old=b.textContent;b.textContent=label||"Please wait..."}else if(b.dataset.old){b.textContent=b.dataset.old;delete b.dataset.old}}
-function go(p){
- document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
- $("page-"+p).classList.remove("hidden");
- document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));
- $("sidebar").classList.remove("open");
- if(p==="dashboard")loadDashboard();
- if(p==="records")loadRecords();
- if(p==="policies")loadPolicies();
- if(p==="matching")loadPolicies();
-}
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.page));
-$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+/* ================= CONNECTION ================= */
 
-/* LOGIN */
-function loggedIn(user){$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=user.email||"Staff";go("dashboard")}
-function loggedOut(){$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden")}
-$("loginForm").onsubmit=async e=>{
- e.preventDefault();busy($("loginBtn"),true,"Signing in...");$("loginMessage").textContent="";
- const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- busy($("loginBtn"),false);
- if(error){$("loginMessage").textContent=error.message;return}loggedIn(data.user)
+const SUPABASE_URL =
+ "https://lkofdtlkxnqxykebtxao.supabase.co";
+
+const SUPABASE_ANON_KEY =
+ "sb_publishable_OsnL3dYNt0roIuG5xPCumw_bykqxXEu";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let lenders = [];
+let policies = [];
+let joined = [];
+let customers = [];
+let policyLoaded = false;
+let customerTable = null;
+
+const money = v =>
+ "₹" + Number(v || 0).toLocaleString("en-IN",{
+ maximumFractionDigits:0
+ });
+
+const esc = v => String(v ?? "").replace(
+ /[&<>"']/g,
+ c => ({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+ }[c])
+);
+
+function num(v){
+ if(v === null || v === undefined || v === "") return null;
+ const n = Number(v);
+ return Number.isFinite(n) ? n : null;
+}
+
+function field(obj, keys){
+ for(const key of keys){
+  if(obj[key] !== null &&
+     obj[key] !== undefined &&
+     String(obj[key]).trim() !== ""){
+   return obj[key];
+  }
+ }
+ return null;
+}
+
+function toast(message){
+ $("toast").textContent = message;
+ $("toast").classList.remove("hidden");
+ clearTimeout(window.toastTimer);
+ window.toastTimer = setTimeout(
+  () => $("toast").classList.add("hidden"),4000
+ );
+}
+
+function busy(button,on,label){
+ if(on){
+  button.dataset.old = button.textContent;
+  button.textContent = label || "Please wait...";
+  button.disabled = true;
+ }else{
+  button.disabled = false;
+  button.textContent = button.dataset.old || button.textContent;
+ }
+}
+
+function dateText(v){
+ if(!v) return "—";
+ const d = new Date(v);
+ return Number.isNaN(d.getTime()) ? "—" :
+ d.toLocaleDateString("en-IN",{
+ day:"2-digit",month:"short",year:"numeric"
+ });
+}
+
+/* ================= NAVIGATION ================= */
+
+function go(page){
+ document.querySelectorAll(".page").forEach(
+  p => p.classList.add("hidden")
+ );
+ $("page-"+page).classList.remove("hidden");
+
+ document.querySelectorAll(".nav").forEach(
+  b => b.classList.toggle("active",b.dataset.page===page)
+ );
+
+ $("sidebar").classList.remove("open");
+
+ if(page==="dashboard") loadDashboard();
+ if(page==="records") loadRecords();
+ if(page==="policies") loadPolicies();
+ if(page==="matching"){
+  $("matchingResultsPanel").classList.add("hidden");
+  loadPolicies();
+ }
+}
+
+document.querySelectorAll(".nav").forEach(
+ b => b.onclick = () => go(b.dataset.page)
+);
+
+$("menuBtn").onclick = () =>
+ $("sidebar").classList.toggle("open");
+
+/* ================= AUTHENTICATION ================= */
+
+let currentUserId = null;
+
+function loggedIn(user){
+ if(currentUserId === user.id) return;
+
+ currentUserId = user.id;
+ $("loginScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("userEmail").textContent = user.email || "Staff";
+ go("dashboard");
+}
+
+function loggedOut(){
+ currentUserId = null;
+ policyLoaded = false;
+ lenders = [];
+ policies = [];
+ joined = [];
+ customers = [];
+ $("app").classList.add("hidden");
+ $("loginScreen").classList.remove("hidden");
+ $("password").value = "";
+}
+
+$("loginForm").onsubmit = async e => {
+ e.preventDefault();
+ busy($("loginBtn"),true,"Signing in...");
+ $("loginMessage").textContent = "";
+
+ try{
+  const {data,error} = await db.auth.signInWithPassword({
+   email:$("email").value.trim(),
+   password:$("password").value
+  });
+
+  if(error) throw error;
+  if(data.user) loggedIn(data.user);
+ }catch(e){
+  $("loginMessage").textContent = e.message;
+ }finally{
+  busy($("loginBtn"),false);
+ }
 };
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();loggedOut()};
-db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session)loggedIn(session.user);if(event==="SIGNED_OUT")loggedOut()});
-async function init(){const {data}=await db.auth.getSession();if(data.session)loggedIn(data.session.user)}
+
+$("logoutBtn").onclick = async () => {
+ const {error} = await db.auth.signOut();
+ if(error){toast(error.message);return}
+ loggedOut();
+};
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_IN" && session){
+  setTimeout(()=>loggedIn(session.user),0);
+ }
+ if(event==="SIGNED_OUT") loggedOut();
+});
+
+async function init(){
+ const {data,error} = await db.auth.getSession();
+ if(error){
+  $("loginMessage").textContent = error.message;
+  return;
+ }
+ if(data.session) loggedIn(data.session.user);
+}
+
 init();
 
-/* EMI / ESTIMATE */
-function emi(p,rate,years){p=Number(p);let r=Number(rate)/1200,n=Number(years)*12;if(!p||!n)return 0;if(!r)return p/n;let f=Math.pow(1+r,n);return p*r*f/(f-1)}
-function estimate(income,existing,value,rate,years,product){
- let foir=.5,ltv=product==="LAP"?.6:.8,available=Math.max(0,Number(income)*foir-Number(existing||0)),r=Number(rate)/1200,n=Number(years)*12;
- let byIncome=available>0?(r?available*(1-Math.pow(1+r,-n))/r:available*n):0;
- let byValue=Number(value)>0?Number(value)*ltv:Infinity;
- let loan=Math.max(0,Math.min(byIncome,byValue));
- return {loan,emi:emi(loan,rate,years),available,foir,ltv};
-}
-function estimateHtml(x){return `<div class="result"><div class="resultstats"><div><small>Indicative Loan</small><strong>${money(x.loan)}</strong></div><div><small>Estimated EMI</small><strong>${money(x.emi)}</strong></div><div><small>Available EMI Capacity</small><strong>${money(x.available)}</strong></div></div></div>`}
-$("estimateBtn").onclick=()=>{
- let income=+$("income").value;if(!income){toast("Enter monthly income.");return}
- let x=estimate(income,+$("existingEmi").value,+$("propertyValue").value,+$("interestRate").value,+$("tenure").value,$("product").value);
- $("customerEstimate").innerHTML=estimateHtml(x)
-};
-$("calcBtn").onclick=()=>{
- let income=+$("calcIncome").value;if(!income){toast("Enter monthly income.");return}
- let x=estimate(income,+$("calcEmi").value,+$("calcValue").value,+$("calcRate").value,+$("calcTenure").value,$("calcProduct").value);
- $("calcResult").innerHTML=estimateHtml(x)
-};
+/* ================= DATABASE HELPERS ================= */
 
-/* CUSTOMER ENQUIRY SAVE */
-$("customerForm").onsubmit=async e=>{
- e.preventDefault();let mobile=$("mobile").value.trim();
- if(!/^[6-9]\d{9}$/.test(mobile)){toast("Enter valid 10-digit mobile number.");return}
- let income=+$("income").value,loan=+$("requiredLoan").value;
- if(income<=0||loan<=0){toast("Enter valid income and loan amount.");return}
- let rate=+$("interestRate").value||9,tenure=+$("tenure").value||20;
- let x=estimate(income,+$("existingEmi").value,+$("propertyValue").value,rate,tenure,$("product").value);
- let payload={
- customer_name:$("customerName").value.trim(),mobile,city:$("city").value.trim()||null,
- loan_product:$("product").value,employment_type:$("employment").value,monthly_income:income,
- existing_emi:+$("existingEmi").value||0,required_loan:loan,property_value:+$("propertyValue").value||0,
- interest_rate:rate,tenure_years:tenure,estimated_eligibility:Math.round(x.loan),estimated_emi:Math.round(x.emi),
- date_of_birth:$("dob").value||null,cibil_score:+$("cibil").value||null,
- work_experience_months:+$("workExperience").value||0,business_vintage_months:+$("businessVintage").value||0,
- property_type:$("propertyType").value||null,property_location:$("propertyLocation").value.trim()||null
+async function fetchAll(table,columns="*"){
+ let all = [];
+ let start = 0;
+ const size = 500;
+
+ while(true){
+  const {data,error} = await db.from(table)
+   .select(columns)
+   .order("id",{ascending:true})
+   .range(start,start+size-1);
+
+  if(error) throw error;
+
+  all.push(...(data || []));
+
+  if(!data || data.length<size) break;
+  start += size;
+ }
+
+ return all;
+}
+
+async function resolveCustomerTable(){
+ if(customerTable) return customerTable;
+
+ for(const table of ["loan_applications","loan applications"]){
+  const {error} = await db.from(table).select("id").limit(1);
+
+  if(!error){
+   customerTable = table;
+   return table;
+  }
+
+  if(!["42P01","PGRST205"].includes(error.code)){
+   throw error;
+  }
+ }
+
+ throw new Error("Customer application table not found.");
+}
+
+/* ================= POLICY NORMALIZATION ================= */
+
+function normalizeProduct(v){
+ const s = String(v || "").trim().toLowerCase();
+ if(s==="hl" || s.includes("home")) return "Home Loan";
+ if(s==="lap" || s.includes("loan against property")) return "LAP";
+ return String(v || "").trim();
+}
+
+function isActivePolicy(p){
+ const status = String(p.policy_status || "")
+  .trim().toLowerCase();
+
+ const text = String(p.policy_text || "").trim();
+
+ return ["active","available","policy available"].includes(status)
+ && text.length>0
+ && text.toUpperCase()!=="NULL";
+}
+
+function normalizePolicy(p){
+ return {
+  minCibil:num(field(p,["min cibil","min_cibil"])),
+  minIncome:num(field(p,["min income","min_income"])),
+  minLoan:num(field(p,["min_loan_amount"])),
+  maxLoan:num(field(p,["max_loan_amount","max_lean_amount"])),
+  minAge:num(field(p,["min_age"])),
+  maxAge:num(field(p,["max age","max_age"])),
+  maxTenure:num(field(p,["max_tenure"])),
+  maxFoir:num(field(p,["max_foir","max_fol"])),
+  maxLtv:num(field(p,["max_ltv","max_tv"])),
+  businessVintage:num(field(p,["business_vintage"])),
+  employmentVintage:num(field(p,[
+   "employment vintage","employment_vintage"
+  ])),
+  propertyType:field(p,["property type","property_type"]),
+  banking:field(p,["banking criteria","banking_criteria"]),
+  negative:field(p,["negative_profile"]),
+  special:field(p,["special conditions","special_conditions"]),
+  text:p.policy_text || ""
  };
- busy($("saveBtn"),true,"Saving...");
- const {error}=await db.from("loan_applications").insert([payload]);
- busy($("saveBtn"),false);
- if(error){toast("Save failed: "+error.message);return}
- toast("Customer enquiry saved.");
- $("customerForm").reset();$("city").value="Surat";$("existingEmi").value="0";$("interestRate").value="9";$("tenure").value="20";$("customerEstimate").innerHTML="";
- go("dashboard")
-};
+}
 
-/* CUSTOMER RECORDS */
-async function getCustomers(){
- let {data,error}=await db.from("loan_applications").select("id,customer_name,mobile,loan_product,monthly_income,required_loan,estimated_eligibility,created_at").order("created_at",{ascending:false}).limit(500);
- if(error)throw error;return data||[]
-}
-function tableHtml(rows){
- if(!rows.length)return '<div class="empty">No records found.</div>';
- return `<div class="tablewrap"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Product</th><th>Income</th><th>Required Loan</th><th>Estimate</th><th>Date</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.customer_name)}</td><td>${esc(r.mobile)}</td><td>${esc(r.loan_product)}</td><td>${money(r.monthly_income)}</td><td>${money(r.required_loan)}</td><td>${money(r.estimated_eligibility)}</td><td>${dateText(r.created_at)}</td></tr>`).join("")}</tbody></table></div>`
-}
-async function loadDashboard(){
- $("recent").innerHTML="Loading...";
- try{customers=await getCustomers();$("totalCount").textContent=customers.length;$("hlCount").textContent=customers.filter(x=>x.loan_product==="Home Loan").length;$("lapCount").textContent=customers.filter(x=>x.loan_product==="LAP").length;$("recent").innerHTML=tableHtml(customers.slice(0,7))}
- catch(e){$("recent").textContent="Could not load records: "+e.message}
-}
-async function loadRecords(){
- $("recordsTable").innerHTML="Loading...";
- try{customers=await getCustomers();renderRecords()}catch(e){$("recordsTable").textContent=e.message}
-}
-function renderRecords(){
- let q=$("recordSearch").value.toLowerCase(),p=$("recordProduct").value;
- let rows=customers.filter(x=>(!q||String(x.customer_name).toLowerCase().includes(q)||String(x.mobile).includes(q))&&(!p||x.loan_product===p));
- $("recordsTable").innerHTML=tableHtml(rows)
-}
-$("recordSearch").oninput=renderRecords;$("recordProduct").onchange=renderRecords;
-
-/* POLICY DATA FETCH */
-function normalizeProduct(v){let s=String(v||"").trim().toLowerCase();if(s==="hl"||s.includes("home"))return"Home Loan";if(s==="lap"||s.includes("property"))return"LAP";return String(v||"").trim()}
-function activePolicy(p){let s=String(p.policy_status||"").toLowerCase().trim();return ["active","available","policy available"].includes(s)&&String(p.policy_text||"").trim().length>0}
 async function loadPolicies(){
- $("policyMessage").textContent="Loading lender and policy information...";
- $("policyCards").innerHTML='<div class="loading">Loading...</div>';
+ $("policyMessage").textContent = "Loading lender policies...";
+ $("policyCards").innerHTML = '<div class="loading">Loading...</div>';
+
  try{
-  const [lr,pr]=await Promise.all([
-   db.from("lender_master").select("id,lender_name").order("lender_name"),
-   db.from("loan_policy_master").select("*")
+  const [l,p] = await Promise.all([
+   fetchAll("lender_master"),
+   fetchAll("loan_policy_master")
   ]);
-  if(lr.error)throw new Error("Lender table: "+lr.error.message);
-  if(pr.error)throw new Error("Policy table: "+pr.error.message);
-  lenders=lr.data||[];policies=pr.data||[];
-  joined=[];
-  lenders.forEach(l=>{
-   let found=policies.filter(p=>String(p.lender_id)===String(l.id));
-   if(found.length)found.forEach(p=>joined.push({lender_id:l.id,lender_name:l.lender_name,product_type:normalizeProduct(p.product_type),policy_status:p.policy_status,policy_text:p.policy_text,updated_at:p.updated_at,raw:p}));
-   else joined.push({lender_id:l.id,lender_name:l.lender_name,product_type:"",policy_status:"Policy Pending",policy_text:"",raw:{}});
-  });
-  let active=policies.filter(activePolicy).length,pending=policies.length-active;
-  $("lenderCount").textContent=lenders.length;$("policyActive").textContent=active;$("policyPending").textContent=pending;$("activeCount").textContent=active;
-  $("policyMessage").textContent=`Loaded ${lenders.length} lenders · ${active} active policy records · ${pending} pending/incomplete records.`;
-  renderPolicies()
- }catch(e){$("policyMessage").textContent="Unable to load policies: "+e.message;$("policyCards").innerHTML='<div class="empty">Check Supabase SELECT permissions and RLS.</div>';$("activeCount").textContent="—"}
+
+  lenders = l;
+  policies = p;
+
+  const lenderMap = new Map(
+   lenders.map(x=>[String(x.id),x])
+  );
+
+  joined = policies.map(p=>{
+   const lender = lenderMap.get(String(p.lender_id));
+   if(!lender) return null;
+
+   return {
+    lender_id:p.lender_id,
+    lender_name:
+     lender.lender_name || lender.bank_name ||
+     lender.name || "Lender "+lender.id,
+    product_type:normalizeProduct(p.product_type),
+    active:isActivePolicy(p),
+    raw:p,
+    criteria:normalizePolicy(p)
+   };
+  }).filter(Boolean);
+
+  policyLoaded = true;
+
+  const available = joined.filter(x=>x.active);
+  const unique = new Set(
+   available.map(x=>String(x.lender_id))
+  );
+
+  $("lenderCount").textContent = unique.size;
+  $("policyActive").textContent = available.length;
+  $("activeCount").textContent = available.length;
+
+  $("policyHL").textContent =
+   available.filter(x=>x.product_type==="Home Loan").length;
+
+  $("policyLAP").textContent =
+   available.filter(x=>x.product_type==="LAP").length;
+
+  $("policyMessage").textContent =
+   available.length+" active policy records available. "+
+   "Pending and blank policies are hidden.";
+
+  renderPolicies();
+
+  return true;
+
+ }catch(e){
+  policyLoaded = false;
+  $("policyMessage").textContent =
+   "Policy loading error: "+e.message;
+  $("policyCards").innerHTML =
+   '<div class="empty">Check database connection and RLS permissions.</div>';
+  return false;
+ }
 }
+
+function criterionHtml(c){
+ const entries = [
+  ["Min CIBIL",c.minCibil],
+  ["Min Income",c.minIncome!==null?money(c.minIncome):null],
+  ["Min Loan",c.minLoan!==null?money(c.minLoan):null],
+  ["Max Loan",c.maxLoan!==null?money(c.maxLoan):null],
+  ["Min Age",c.minAge],
+  ["Max Age",c.maxAge],
+  ["Max Tenure",c.maxTenure!==null?c.maxTenure+" years":null],
+  ["Max FOIR",c.maxFoir!==null?c.maxFoir+"%":null],
+  ["Max LTV",c.maxLtv!==null?c.maxLtv+"%":null],
+  ["Property",c.propertyType]
+ ].filter(x=>x[1]!==null && x[1]!==undefined && x[1]!=="");
+
+ if(!entries.length){
+  return '<div class="notice">Structured criteria not entered. Read full policy text.</div>';
+ }
+
+ return '<div class="criteria">'+entries.map(
+  x=>'<div class="criterion">'+esc(x[0])+
+  '<b>'+esc(x[1])+'</b></div>'
+ ).join("")+'</div>';
+}
+
 function renderPolicies(){
- let q=$("policySearch").value.toLowerCase(),product=$("policyProduct").value,status=$("policyStatus").value;
- let rows=joined.filter(x=>x.lender_name.toLowerCase().includes(q)&&(!product||!x.product_type||x.product_type===product)&&(!status||(status==="available"?activePolicy(x.raw):!activePolicy(x.raw))));
- $("policyCards").innerHTML=rows.length?rows.map(x=>`<article class="policy"><span class="pill ${activePolicy(x.raw)?"good":"warn"}">${activePolicy(x.raw)?"Policy Available":"Policy Pending"}</span><h4>${esc(x.lender_name)}</h4><span class="pill neutral">${esc(x.product_type||"Product not specified")}</span><p>${esc(activePolicy(x.raw)?x.policy_text:"Policy details not yet added or confirmed.")}</p></article>`).join(""):'<div class="empty">No matching records.</div>'
-}
-$("reloadPolicies").onclick=loadPolicies;$("policySearch").oninput=renderPolicies;$("policyProduct").onchange=renderPolicies;$("policyStatus").onchange=renderPolicies;
+ const q = $("policySearch").value.trim().toLowerCase();
+ const product = $("policyProduct").value;
 
-/* SMART MATCHING ENGINE
-   Uses only structured criteria fields when present.
-   Missing fields are not treated as pass or fail.
-*/
-function numericValue(v){if(v===null||v===undefined||v==="")return null;let n=Number(v);return Number.isFinite(n)?n:null}
-function ageFromDob(dob){if(!dob)return null;let d=new Date(dob);if(Number.isNaN(d.getTime()))return null;let now=new Date();let a=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))a--;return a}
-function criteriaValue(raw,keys){for(let k of keys){if(Object.prototype.hasOwnProperty.call(raw,k)&&raw[k]!==null&&raw[k]!=="")return raw[k]}return null}
-function compareMin(label,value,raw,keys,failures,unknown){
- let rule=numericValue(criteriaValue(raw,keys));
- if(rule===null){unknown.push(label+" criterion not specified");return}
- if(value===null||value===undefined||value===""){unknown.push("Customer "+label+" not provided");return}
- if(Number(value)<rule)failures.push(`${label}: customer ${value}, lender minimum ${rule}`)
-}
-function compareMax(label,value,raw,keys,failures,unknown){
- let rule=numericValue(criteriaValue(raw,keys));
- if(rule===null){unknown.push(label+" criterion not specified");return}
- if(value===null||value===undefined||value===""){unknown.push("Customer "+label+" not provided");return}
- if(Number(value)>rule)failures.push(`${label}: customer ${value}, lender maximum ${rule}`)
-}
-function evaluatePolicy(row,customer){
- const p=row.raw||{},fail=[],unknown=[];
- const minCibil=criteriaValue(p,["min_cibil","minimum_cibil","cibil_min"]);
- if(minCibil!==null&&minCibil!==""){
-  if(customer.cibil===null)unknown.push("Customer CIBIL not provided");
-  else if(customer.cibil<Number(minCibil))fail.push(`CIBIL ${customer.cibil} is below lender minimum ${minCibil}`)
- }else unknown.push("Minimum CIBIL not specified");
+ const rows = joined.filter(x=>
+  x.active &&
+  String(x.lender_name).toLowerCase().includes(q) &&
+  (!product || x.product_type===product)
+ ).sort((a,b)=>a.lender_name.localeCompare(b.lender_name));
 
- compareMin("Monthly income",customer.income,p,["min_income","minimum_income"],fail,unknown);
- compareMin("Loan amount",customer.loan,p,["min_loan_amount","minimum_loan_amount"],fail,unknown);
- compareMax("Loan amount",customer.loan,p,["max_loan_amount","maximum_loan_amount"],fail,unknown);
- compareMin("Age",customer.age,p,["min_age","minimum_age"],fail,unknown);
- compareMax("Age",customer.age,p,["max_age","maximum_age"],fail,unknown);
- compareMax("Tenure",customer.tenure,p,["max_tenure","maximum_tenure"],fail,unknown);
+ $("policyCards").innerHTML = rows.length ? rows.map(x=>`
+  <article class="policy">
+   <div class="policyhead">
+    <div class="bankicon">${esc(String(x.lender_name).slice(0,2).toUpperCase())}</div>
+    <span class="pill good">Policy Available</span>
+   </div>
 
- const maxFoir=numericValue(criteriaValue(p,["max_foir","foir_max"]));
- if(maxFoir!==null){
-  if(!customer.income||!customer.loan||!customer.rate||!customer.tenure)unknown.push("Income/loan/rate/tenure required to estimate FOIR");
-  else{
-   const customerEmi=emi(customer.loan,customer.rate,customer.tenure);
-   const foir=((customer.existingEmi+customerEmi)/customer.income)*100;
-   if(foir>maxFoir)fail.push(`Estimated FOIR ${foir.toFixed(1)}% exceeds lender maximum ${maxFoir}%`);
-  }
- }else unknown.push("FOIR criterion not specified");
+   <h4>${esc(x.lender_name)}</h4>
 
- const maxLtv=numericValue(criteriaValue(p,["max_ltv","ltv_max"]));
- if(maxLtv!==null){
-  if(!customer.propertyValue||!customer.loan)unknown.push("Property value required to calculate LTV");
-  else{
-   const ltv=customer.loan/customer.propertyValue*100;
-   if(ltv>maxLtv)fail.push(`LTV ${ltv.toFixed(1)}% exceeds lender maximum ${maxLtv}%`);
-  }
- }else unknown.push("LTV criterion not specified");
+   <span class="pill neutral">${esc(x.product_type)}</span>
 
- const propRule=criteriaValue(p,["property_type","eligible_property_type"]);
- if(propRule){
-  if(!customer.propertyType)unknown.push("Customer property type not provided");
-  else if(!String(propRule).toLowerCase().includes(customer.propertyType.toLowerCase()))fail.push(`Property type ${customer.propertyType} may not match lender criteria`)
- }else unknown.push("Property type criteria not specified");
+   ${criterionHtml(x.criteria)}
 
- const employmentRule=criteriaValue(p,["employment_type","eligible_employment_type"]);
- if(employmentRule){
-  if(!String(employmentRule).toLowerCase().includes(customer.employment.toLowerCase()))fail.push(`Employment type may not match: ${customer.employment}`)
- }else unknown.push("Employment criteria not specified");
+   <details open>
+    <summary>Full Policy Details</summary>
+    <p>${esc(x.criteria.text)}</p>
+   </details>
 
- return {fail,unknown}
-}
-function runMatching(){
- if(!joined.length){toast("Policy records not loaded yet. Refresh policies first.");return}
- const product=$("mProduct").value;
- const customer={
-  name:$("mName").value.trim(),product,employment:$("mEmployment").value,
-  cibil:numericValue($("mCibil").value),income:numericValue($("mIncome").value),
-  age:ageFromDob($("mDob").value),existingEmi:numericValue($("mExistingEmi").value)||0,
-  loan:numericValue($("mLoan").value),propertyValue:numericValue($("mPropertyValue").value),
-  propertyType:$("mPropertyType").value,tenure:numericValue($("mTenure").value),
-  rate:numericValue($("mRate").value),workVintage:numericValue($("mWorkVintage").value),
-  businessVintage:numericValue($("mBusinessVintage").value)
- };
- if(!customer.loan||customer.loan<=0){toast("Enter required loan amount.");return}
- const relevant=joined.filter(x=>x.product_type===product);
- const results=relevant.map(row=>{
-  if(!activePolicy(row.raw))return {...row,status:"pending",fail:[],unknown:["Policy is pending or policy text is missing"]};
-  let evaluation=evaluatePolicy(row,customer);
-  let status=evaluation.fail.length?"mismatch":evaluation.unknown.length?"manual":"potential";
-  return {...row,status,...evaluation}
+   ${x.criteria.banking?
+    '<p><b>Banking:</b> '+esc(x.criteria.banking)+'</p>':""}
+
+   ${x.criteria.special?
+    '<p><b>Special Conditions:</b> '+esc(x.criteria.special)+'</p>':""}
+
+   ${x.criteria.negative?
+    '<p><b>Negative Profile:</b> '+esc(x.criteria.negative)+'</p>':""}
+
+   <button class="btn btn-outline full"
+    data-match-product="${esc(x.product_type)}">
+    Check Customer Eligibility
+   </button>
+  </article>
+ `).join("") :
+ '<div class="empty">No available policies found.</div>';
+
+ document.querySelectorAll("[data-match-product]").forEach(b=>{
+  b.onclick=()=>{
+   $("mProduct").value=b.dataset.matchProduct;
+   go("matching");
+  };
  });
- const counts={
-  potential:results.filter(x=>x.status==="potential").length,
-  manual:results.filter(x=>x.status==="manual").length,
-  mismatch:results.filter(x=>x.status==="mismatch").length,
-  pending:results.filter(x=>x.status==="pending").length
- };
- $("matchingResultsPanel").classList.remove("hidden");
- $("matchHeading").textContent=`${product} Matching Results${customer.name?" — "+customer.name:""}`;
- $("potentialCount").textContent=counts.potential;$("manualCount").textContent=counts.manual;$("mismatchCount").textContent=counts.mismatch;$("matchPendingCount").textContent=counts.pending;
- const order={potential:0,manual:1,mismatch:2,pending:3};
- results.sort((a,b)=>order[a.status]-order[b.status]||a.lender_name.localeCompare(b.lender_name));
- $("matchResults").innerHTML=results.length?results.map(r=>{
-  let label={potential:"Potential Match",manual:"Manual Review",mismatch:"Criteria Mismatch",pending:"Policy Pending"}[r.status];
-  let cls={potential:"good",manual:"warn",mismatch:"bad",pending:"neutral"}[r.status];
-  let detail=r.fail.length?`<b>Criteria mismatch:</b><br>${r.fail.map(esc).join("<br>")}`:"";
-  let missing=r.unknown.length?`<br><b>To verify:</b><br>${r.unknown.map(esc).join("<br>")}`:"";
-  return `<article class="matchcard"><div class="matchtop"><span class="pill ${cls}">${label}</span><span class="pill neutral">${esc(r.product_type||product)}</span></div><h4>${esc(r.lender_name)}</h4><p>${r.status==="pending"?"No active policy text is available for this lender/product.":r.status==="potential"?"No mismatch found in the structured criteria currently available. Verify the full policy and lender conditions before proceeding.":r.status==="manual"?"Some criteria are missing or not structured. Manual policy review is required.":"One or more structured criteria appear not to match."}</p><div class="matchreason">${detail}${missing}</div><details style="margin-top:10px"><summary style="font-size:11px;cursor:pointer;color:#8c6e35">View policy text</summary><p>${esc(r.policy_text||"Policy pending.")}</p></details></article>`
- }).join(""):'<div class="empty">No lender records found for this product.</div>';
- $("matchingResultsPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
-$("runMatch").onclick=runMatching;
-$("reloadMatching").onclick=async()=>{await loadPolicies();toast("Policy records refreshed.")};
-$("clearMatch").onclick=()=>{
- ["mName","mCibil","mIncome","mDob","mLoan","mPropertyValue","mWorkVintage","mBusinessVintage"].forEach(id=>$(id).value="");
- $("mExistingEmi").value="0";$("mTenure").value="20";$("mRate").value="9";$("mPropertyType").value="";
+
+$("policySearch").oninput=renderPolicies;
+$("policyProduct").onchange=renderPolicies;
+
+$("reloadPolicies").onclick=async()=>{
+ const ok=await loadPolicies();
+ if(ok) toast("Policies refreshed.");
+};
+
+$("reloadMatching").onclick=async()=>{
+ const ok=await loadPolicies();
+ if(ok) toast("Policies refreshed.");
+};
+
+/* ================= EMI CALCULATION ================= */
+
+function emi(principal,rate,years){
+ const p=Number(principal);
+ const r=Number(rate)/1200;
+ const n=Number(years)*12;
+
+ if(p<=0 || n<=0) return 0;
+ if(r===0) return p/n;
+
+ return p*r/(1-Math.pow(1+r,-n));
+}
+
+function estimate(income,existing,value,rate,years,foir,ltv){
+ const available=Math.max(0,income*foir/100-existing);
+ const r=rate/1200;
+ const n=years*12;
+
+ const byIncome=r>0?
+  available*(1-Math.pow(1+r,-n))/r:
+  available*n;
+
+ const byProperty=value>0?value*ltv/100:Infinity;
+
+ const loan=Math.max(0,Math.min(byIncome,byProperty));
+
+ return {
+  loan,
+  emi:emi(loan,rate,years),
+  available
+ };
+}
+
+function estimateHtml(x){
+ return `
+ <div class="result">
+  <div class="resultstats">
+   <div>
+    <small>Indicative Loan</small>
+    <strong>${money(x.loan)}</strong>
+   </div>
+   <div>
+    <small>Estimated EMI</small>
+    <strong>${money(x.emi)}</strong>
+   </div>
+   <div>
+    <small>EMI Capacity</small>
+    <strong>${money(x.available)}</strong>
+   </div>
+  </div>
+ </div>`;
+}
+
+$("estimateBtn").onclick=()=>{
+ const income=num($("income").value);
+ const rate=num($("interestRate").value);
+ const years=num($("tenure").value);
+
+ if(!income || !rate || !years){
+  toast("Enter income, rate and tenure.");
+  return;
+ }
+
+ const ltv=$("product").value==="LAP"?60:80;
+
+ const x=estimate(
+  income,num($("existingEmi").value)||0,
+  num($("propertyValue").value)||0,
+  rate,years,50,ltv
+ );
+
+ $("customerEstimate").innerHTML=estimateHtml(x)+
+ '<div class="notice">Estimate assumes 50% FOIR and '+ltv+
+ '% LTV. Not a confirmed lender eligibility.</div>';
+};
+
+$("calcProduct").onchange=()=>{
+ $("calcLtv").value=$("calcProduct").value==="LAP"?60:80;
+};
+
+$("calcForm").onsubmit=e=>{
+ e.preventDefault();
+
+ const x=estimate(
+  +$("calcIncome").value,
+  +$("calcEmi").value||0,
+  +$("calcValue").value||0,
+  +$("calcRate").value,
+  +$("calcTenure").value,
+  +$("calcFoir").value,
+  +$("calcLtv").value
+ );
+
+ $("calcResult").innerHTML=estimateHtml(x);
+};
+
+/* ================= CUSTOMER ENQUIRIES ================= */
+
+$("customerForm").onsubmit=async e=>{
+ e.preventDefault();
+
+ const mobile=$("mobile").value.trim();
+
+ if(!/^[6-9]\d{9}$/.test(mobile)){
+  toast("Enter valid 10-digit mobile number.");
+  return;
+ }
+
+ const income=+$("income").value;
+ const loan=+$("requiredLoan").value;
+ const rate=+$("interestRate").value;
+ const years=+$("tenure").value;
+ const product=$("product").value;
+
+ const x=estimate(
+  income,+$("existingEmi").value||0,
+  +$("propertyValue").value||0,
+  rate,years,50,product==="LAP"?60:80
+ );
+
+ const payload={
+  customer_name:$("customerName").value.trim(),
+  mobile,
+  city:$("city").value.trim()||null,
+  loan_product:product,
+  employment_type:$("employment").value,
+  monthly_income:income,
+  existing_emi:+$("existingEmi").value||0,
+  required_loan:loan,
+  property_value:+$("propertyValue").value||0,
+  interest_rate:rate,
+  tenure_years:years,
+  estimated_eligibility:Math.round(x.loan),
+  estimated_emi:Math.round(emi(loan,rate,years)),
+  date_of_birth:$("dob").value||null,
+  cibil_score:num($("cibil").value),
+  work_experience_months:num($("workExperience").value),
+  business_vintage_months:num($("businessVintage").value),
+  property_type:$("propertyType").value||null,
+  property_location:$("propertyLocation").value.trim()||null
+ };
+
+ busy($("saveBtn"),true,"Saving...");
+
+ try{
+  const table=await resolveCustomerTable();
+  const {error}=await db.from(table).insert([payload]);
+  if(error) throw error;
+
+  toast("Customer enquiry saved successfully.");
+
+  $("customerForm").reset();
+  $("customerEstimate").innerHTML="";
+  go("dashboard");
+
+ }catch(e){
+  toast("Save failed: "+e.message);
+ }finally{
+  busy($("saveBtn"),false);
+ }
+};
+
+$("customerForm").onreset=()=>{
+ $("customerEstimate").innerHTML="";
+};
+
+async function getCustomers(){
+ const table=await resolveCustomerTable();
+ const {data,error}=await db.from(table)
+  .select("id,customer_name,mobile,loan_product,monthly_income,required_loan,estimated_eligibility,created_at")
+  .order("created_at",{ascending:false})
+  .limit(500);
+
+ if(error) throw error;
+ return data||[];
+}
+
+function tableHtml(rows){
+ if(!rows.length){
+  return '<div class="empty">No customer records found.</div>';
+ }
+
+ return `
+ <div class="tablewrap">
+ <table>
+ <thead><tr>
+ <th>Customer</th>
+ <th>Mobile</th>
+ <th>Product</th>
+ <th>Income</th>
+ <th>Loan</th>
+ <th>Estimate</th>
+ <th>Date</th>
+ </tr></thead>
+ <tbody>
+ ${rows.map(r=>`
+ <tr>
+ <td><b>${esc(r.customer_name)}</b></td>
+ <td>${esc(r.mobile)}</td>
+ <td><span class="pill neutral">${esc(r.loan_product)}</span></td>
+ <td>${money(r.monthly_income)}</td>
+ <td>${money(r.required_loan)}</td>
+ <td>${money(r.estimated_eligibility)}</td>
+ <td>${dateText(r.created_at)}</td>
+ </tr>
+ `).join("")}
+ </tbody>
+ </table>
+ </div>`;
+}
+
+async function loadDashboard(){
+ $("recent").textContent="Loading...";
+
+ try{
+  customers=await getCustomers();
+
+  $("totalCount").textContent=customers.length;
+  $("hlCount").textContent=customers.filter(
+   x=>normalizeProduct(x.loan_product)==="Home Loan"
+  ).length;
+  $("lapCount").textContent=customers.filter(
+   x=>normalizeProduct(x.loan_product)==="LAP"
+  ).length;
+
+  $("recent").innerHTML=tableHtml(customers.slice(0,7));
+
+ }catch(e){
+  $("recent").textContent="Customer records error: "+e.message;
+ }
+
+ if(!policyLoaded) await loadPolicies();
+}
+
+async function loadRecords(){
+ $("recordsTable").textContent="Loading...";
+
+ try{
+  customers=await getCustomers();
+  renderRecords();
+ }catch(e){
+  $("recordsTable").textContent=e.message;
+ }
+}
+
+function renderRecords(){
+ const q=$("recordSearch").value.toLowerCase().trim();
+ const p=$("recordProduct").value;
+
+ const rows=customers.filter(x=>
+  (!q ||
+   String(x.customer_name).toLowerCase().includes(q) ||
+   String(x.mobile).includes(q)) &&
+  (!p || normalizeProduct(x.loan_product)===p)
+ );
+
+ $("recordsTable").innerHTML=tableHtml(rows);
+}
+
+$("recordSearch").oninput=renderRecords;
+$("recordProduct").onchange=renderRecords;
+
+/* ================= SMART MATCHING ================= */
+
+function ageFromDob(value){
+ if(!value) return null;
+
+ const parts=value.split("-").map(Number);
+ if(parts.length!==3) return null;
+
+ const now=new Date();
+ let age=now.getFullYear()-parts[0];
+
+ if(now.getMonth()+1<parts[1] ||
+   (now.getMonth()+1===parts[1] &&
+    now.getDate()<parts[2])) age--;
+
+ return age>=0?age:null;
+}
+
+function evaluate(row,customer){
+ const c=row.criteria;
+ const fail=[];
+ const review=[];
+ const passed=[];
+
+ function min(label,value,rule){
+  if(rule===null){
+   review.push(label+" policy not structured");
+   return;
+  }
+
+  if(value===null){
+   review.push(label+" not provided");
+   return;
+  }
+
+  if(value<rule){
+   fail.push(label+": "+value+" below minimum "+rule);
+  }else{
+   passed.push(label+" minimum met");
+  }
+ }
+
+ function max(label,value,rule){
+  if(rule===null){
+   review.push(label+" policy not structured");
+   return;
+  }
+
+  if(value===null){
+   review.push(label+" not provided");
+   return;
+  }
+
+  if(value>rule){
+   fail.push(label+": "+value+" exceeds maximum "+rule);
+  }else{
+   passed.push(label+" maximum met");
+  }
+ }
+
+ min("CIBIL",customer.cibil,c.minCibil);
+ min("Monthly income",customer.income,c.minIncome);
+ min("Loan amount",customer.loan,c.minLoan);
+ max("Loan amount",customer.loan,c.maxLoan);
+ min("Age",customer.age,c.minAge);
+ max("Age",customer.age,c.maxAge);
+ max("Tenure",customer.tenure,c.maxTenure);
+
+ if(c.maxFoir!==null){
+  if(customer.income>0 && customer.loan>0 &&
+     customer.rate>0 && customer.tenure>0){
+
+   const newEmi=emi(
+    customer.loan,customer.rate,customer.tenure
+   );
+
+   const foir=(customer.existingEmi+newEmi)/
+    customer.income*100;
+
+   if(foir>c.maxFoir){
+    fail.push("Estimated FOIR "+foir.toFixed(1)+
+     "% exceeds "+c.maxFoir+"%");
+   }else{
+    passed.push("Estimated FOIR "+foir.toFixed(1)+"%");
+   }
+
+  }else{
+   review.push("Income, ROI and tenure required for FOIR");
+  }
+ }else{
+  review.push("FOIR limit not structured");
+ }
+
+ if(c.maxLtv!==null){
+  if(customer.propertyValue>0){
+   const ltv=customer.loan/customer.propertyValue*100;
+
+   if(ltv>c.maxLtv){
+    fail.push("LTV "+ltv.toFixed(1)+
+     "% exceeds "+c.maxLtv+"%");
+   }else{
+    passed.push("LTV "+ltv.toFixed(1)+"%");
+   }
+  }else{
+   review.push("Property value required for LTV");
+  }
+ }else{
+  review.push("LTV limit not structured");
+ }
+
+ if(customer.employment==="Salaried"){
+  min("Employment vintage (months)",
+   customer.workVintage,c.employmentVintage);
+ }else{
+  min("Business vintage (months)",
+   customer.businessVintage,c.businessVintage);
+ }
+
+ if(c.propertyType){
+  if(!customer.propertyType){
+   review.push("Property type not provided");
+  }else{
+   review.push("Verify property type against policy: "+
+    c.propertyType);
+  }
+ }else{
+  review.push("Property type criteria not structured");
+ }
+
+ review.push("Verify full policy, employment eligibility and lender conditions");
+
+ return {fail,review,passed};
+}
+
+$("matchForm").onsubmit=async e=>{
+ e.preventDefault();
+
+ if(!policyLoaded){
+  const ok=await loadPolicies();
+  if(!ok) return;
+ }
+
+ const customer={
+  name:$("mName").value.trim(),
+  product:$("mProduct").value,
+  employment:$("mEmployment").value,
+  cibil:num($("mCibil").value),
+  income:num($("mIncome").value),
+  age:ageFromDob($("mDob").value),
+  loan:num($("mLoan").value),
+  existingEmi:num($("mExistingEmi").value)||0,
+  propertyValue:num($("mPropertyValue").value),
+  propertyType:$("mPropertyType").value,
+  tenure:num($("mTenure").value),
+  rate:num($("mRate").value),
+  workVintage:num($("mWorkVintage").value),
+  businessVintage:num($("mBusinessVintage").value)
+ };
+
+ const relevant=joined.filter(
+  x=>x.product_type===customer.product
+ );
+
+ const results=relevant.map(row=>{
+  if(!row.active){
+   return {...row,status:"pending",fail:[],review:[],passed:[]};
+  }
+
+  const evaluation=evaluate(row,customer);
+
+  const status=evaluation.fail.length?"mismatch":
+   evaluation.review.length?"manual":"potential";
+
+  return {...row,...evaluation,status};
+ });
+
+ const order={potential:0,manual:1,mismatch:2,pending:3};
+
+ results.sort((a,b)=>
+  order[a.status]-order[b.status] ||
+  a.lender_name.localeCompare(b.lender_name)
+ );
+
+ $("matchingResultsPanel").classList.remove("hidden");
+
+ $("matchHeading").textContent=
+  customer.product+" Matching Results"+
+  (customer.name?" — "+customer.name:"");
+
+ $("potentialCount").textContent=
+  results.filter(x=>x.status==="potential").length;
+
+ $("manualCount").textContent=
+  results.filter(x=>x.status==="manual").length;
+
+ $("mismatchCount").textContent=
+  results.filter(x=>x.status==="mismatch").length;
+
+ $("matchPendingCount").textContent=
+  results.filter(x=>x.status==="pending").length;
+
+ $("matchResults").innerHTML=results.length?results.map(r=>{
+
+  const labels={
+   potential:"Preliminary Match",
+   manual:"Manual Review",
+   mismatch:"Criteria Mismatch",
+   pending:"Policy Pending"
+  };
+
+  const classes={
+   potential:"good",
+   manual:"warn",
+   mismatch:"bad",
+   pending:"neutral"
+  };
+
+  return `
+  <article class="matchcard">
+   <div class="matchtop">
+    <span class="pill ${classes[r.status]}">
+     ${labels[r.status]}
+    </span>
+    <span class="pill neutral">${esc(r.product_type)}</span>
+   </div>
+
+   <h4>${esc(r.lender_name)}</h4>
+
+   ${r.status==="pending"?
+    '<p>No active policy text available.</p>':`
+    ${r.fail.length?`
+     <div class="matchreason">
+      <b>Criteria Mismatch</b><br>
+      ${r.fail.map(esc).join("<br>")}
+     </div>`:""}
+
+    ${r.passed.length?`
+     <div class="matchreason">
+      <b>Criteria Met</b><br>
+      ${r.passed.map(esc).join("<br>")}
+     </div>`:""}
+
+    ${r.review.length?`
+     <div class="matchreason">
+      <b>Manual Verification Required</b><br>
+      ${r.review.map(esc).join("<br>")}
+     </div>`:""}
+
+    <details>
+     <summary>View Full Lender Policy</summary>
+     <p>${esc(r.criteria.text)}</p>
+    </details>
+   `}
+  </article>`;
+ }).join(""):'<div class="empty">No policies found for this product.</div>';
+
+ $("matchingResultsPanel").scrollIntoView({
+  behavior:"smooth",block:"start"
+ });
+};
+
+$("matchForm").onreset=()=>{
  $("matchingResultsPanel").classList.add("hidden");
 };
-$("refreshBtn").onclick=async()=>{await loadDashboard();await loadPolicies();toast("Portal refreshed.")};
+
+$("refreshBtn").onclick=async()=>{
+ await loadDashboard();
+ toast("Portal refresh completed.");
+};
 </script>
+
 </body>
 </html>
